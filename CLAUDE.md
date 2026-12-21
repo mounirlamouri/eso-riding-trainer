@@ -2,10 +2,16 @@
 
 ESO addon to help with mount training (Riding Skills: Speed, Stamina, Carrying Capacity), planned as
 the third member of the Trainer family (Alchemy Trainer, Provisioning Trainer; shared code in
-`eso-trainer-core`). Name chosen by the user on 2026-12-10: Riding Trainer, folder `RidingTrainer`,
-repo `eso-riding-trainer`, slash command `/ridetrain` (proposed). Nothing is built yet; whether it
-uses the core is open (the core is built around crafting stations; its tools, log, window and settings
-panel could be reused).
+`eso-trainer-core`). Name chosen by
+the user on 2026-12-10: Riding Trainer, folder `RidingTrainer`, repo `eso-riding-trainer` (local only,
+no GitHub repo yet), slash command `/ridetrain`.
+
+## Commands
+```bash
+py -3 tests/run.py                   # logic tests + the whole addon on a fake client
+py -3 core/tools/check_api.py        # LibPrice "not found" comes from core/Prices.lua, not shipped here
+py -3 core/tools/build.py --install  # into the live AddOns folder (--zip for a release)
+```
 
 ## Existing ESOUI addons (searched 2026-12-10)
 - Lazy Horse Trainer (Dolgubon, ~36k downloads): trains automatically at the stablemaster.
@@ -19,12 +25,25 @@ automatic training.
 Author `mawneer` in manifests; GPL-3.0; `py -3`, not `python3`; commit messages short, ending with
 the Co-Authored-By line; push only when the user says so.
 
-## Direction (user, 2026-12-21)
-Account plan, with two changes to the first proposal:
-- Training at the stablemaster is automatic, no button (the game's own window already has one per skill).
-- A banner at the top of the screen, shown until the character has trained. Mocked in chat, not built.
-Open: skill order (proposed: Speed, Carry Capacity, Stamina, one order for the account), what the
-banner does in combat, whether the stable window closes after training.
+## Behaviour (user, 2026-12-21)
+- Training at the stablemaster is automatic, no button.
+- A banner at the top of the screen, shown until the character has trained.
+- Skill order is a setting, one for all characters; default Carry Capacity, Speed, Stamina (the user
+  trains Carry Capacity first).
+- Leaving the bank, the character carries enough gold for: every lesson left (default) | one lesson |
+  "do not carry gold". A setting.
+Choices that are mine, not the user's: the stable window closes after training; the banner stays in
+combat; "do not carry gold" means the addon moves none, it never deposits.
+
+## Code
+Of the core only `core/Core.lua` (chat, log, gold format) and the tools are used: its Settings, Panel
+and Commands are built around crafting. `Logic.lua` is pure; `Characters.lua` saves and lists riding
+data; `Game.lua` holds the banner text, stablemaster and bank; settings live in LibAddonMenu only.
+The bank transfer runs on the bank scene's SCENE_HIDING: the interaction ends at SCENE_HIDDEN
+(interactscene.lua). If the game itself ends the interaction (combat), nothing can be taken.
+
+## Status
+0.1.0 installed on this PC 2026-12-21, tests pass; nothing verified in game yet.
 
 ## Facts found (C:/src/esoui 12.1.7, UESP)
 - `GetRidingStats`, `GetTimeUntilCanBeTrained` and `TrainRiding` act on the logged-in character only.

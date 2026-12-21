@@ -1,0 +1,18 @@
+"""Riding Trainer's tests: its logic, and the whole addon against a fake client.
+
+Usage: py -3 tests/run.py   (needs lupa: py -3 -m pip install lupa; and the core submodule:
+git submodule update --init)
+"""
+
+import os
+import sys
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.join(ROOT, "core", "testing"))
+import harness  # noqa: E402
+
+SUITES = [("RidingTrainer", ["Logic.lua"], ["tests/logic_test.lua"])]
+SIMS = [("RidingTrainer", "tests/sim_setup.lua", "tests/sim_riding.lua")]
+
+if __name__ == "__main__":
+    harness.main(harness.Repo(ROOT), suites=SUITES, sims=SIMS)
