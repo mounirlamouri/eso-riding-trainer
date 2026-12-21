@@ -43,7 +43,10 @@ The bank transfer runs on the bank scene's SCENE_HIDING: the interaction ends at
 (interactscene.lua). If the game itself ends the interaction (combat), nothing can be taken.
 
 ## Status
-0.1.0 installed on this PC 2026-12-21, tests pass; nothing verified in game yet.
+0.1.0 installed on this PC 2026-12-21. Verified in game that day (log and saved data, Egg-Had-a-Dent):
+gold taken on leaving the bank (2,000g, making 3,000g for 6 lessons), one automatic lesson (Stamina 44 to 47),
+stats and next reset saved, no errors. Not in the log, so to be confirmed by the user: the banner, the
+window closing, `/ridetrain`; the gamepad mode is untried.
 
 ## Facts found (C:/src/esoui 12.1.7, UESP)
 - `GetRidingStats`, `GetTimeUntilCanBeTrained` and `TrainRiding` act on the logged-in character only.
@@ -53,7 +56,8 @@ The bank transfer runs on the bank scene's SCENE_HIDING: the interaction ends at
   space ("44/60"), complete, time (when the next lesson is ready, epoch seconds, 0 if ready) }. Usable
   once to fill in characters not logged in yet; keyed by name, not id.
 - One lesson a day, fixed reset (10:00 UTC on NA, seen in CraftStore's data; 03:00 UTC on EU per UESP).
-  3 points a lesson since Update 49; read `GetNumUpgradesPerStablemasterTraining()` and
+  3 points a lesson since Update 49, and 500g (the game's own value, seen 2026-12-21; UESP and older
+  addons still say 250g, and so does the fake client in tests); read `GetNumUpgradesPerStablemasterTraining()` and
   `GetTrainingCost()`, do not hard-code.
 - `TrainRiding` and `SelectChatterOption` are not marked private or protected in the documentation;
   other addons call `SelectChatterOption`. Not tried by us in game.
