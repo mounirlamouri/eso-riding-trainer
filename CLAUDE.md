@@ -49,7 +49,9 @@ stats and next reset saved, no errors. The user confirmed the banner and the sta
 2026-12-22: `/ridetrain` listed both characters as expected; second automatic lesson after the daily reset
 (Stamina 47 to 50); 1,000g taken at the bank; no errors. The user tried the settings panel; the saved values are
 the defaults, so a changed setting being kept has not been seen in the data.
-Still to check: the gamepad mode, a bank short of gold.
+Added after that: a chat line when the bank is empty and gold is missing (asked by the user); tested on the
+fake client only.
+Still to check: the gamepad mode, a bank short of gold or empty.
 
 ## Facts found (C:/src/esoui 12.1.7, UESP)
 - `GetRidingStats`, `GetTimeUntilCanBeTrained` and `TrainRiding` act on the logged-in character only.

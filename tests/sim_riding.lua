@@ -60,6 +60,17 @@ RIDE.VisitBank("gamepad_banking")
 eq(RIDE.transfers[3], 500, "all the bank has")
 says("14,250g more", "what is missing")
 
+-- An empty bank says so, only when gold is missing.
+eq(RIDE.bank, 0, "emptied")
+RIDE.VisitBank()
+eq(#RIDE.transfers, 3, "nothing to take")
+says("No gold in the bank for riding lessons: 14,250g missing.", "empty bank")
+local said = #FAKE.printed
+NS.settings.bankGold = "none" RIDE.VisitBank()
+NS.settings.bankGold = "one" RIDE.VisitBank()
+eq(#FAKE.printed, said, "empty bank, nothing missing: silent")
+NS.settings.bankGold = "all"
+
 -- The bank not answering is said, not claimed as done.
 RIDE.bank, RIDE.gold, RIDE.bankSilent = 90000, 0, true
 RIDE.VisitBank()

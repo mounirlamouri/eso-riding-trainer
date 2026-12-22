@@ -115,8 +115,13 @@ end
 local function onLeavingBank()
     if not IsBankOpen() or GetBankingBag() ~= BAG_BANK then return end
     local wanted = Logic.GoldWanted(NS.settings.bankGold, lessonsLeft(), GetTrainingCost())
-    local available = GetMaxCurrencyTransfer(CURT_MONEY, CURRENCY_LOCATION_BANK, CURRENCY_LOCATION_CHARACTER)
-    available = math.min(available, GetCurrencyAmount(CURT_MONEY, CURRENCY_LOCATION_BANK))
+    local inBank = GetCurrencyAmount(CURT_MONEY, CURRENCY_LOCATION_BANK)
+    if inBank == 0 and wanted > carried() then
+        Core.Print("No gold in the bank for riding lessons: %s missing.", Core.FormatGold(wanted - carried()))
+        return
+    end
+    local available = math.min(inBank,
+        GetMaxCurrencyTransfer(CURT_MONEY, CURRENCY_LOCATION_BANK, CURRENCY_LOCATION_CHARACTER))
     local amount = Logic.Withdrawal(wanted, carried(), available)
     if amount == 0 then return end
     local request = { amount = amount, short = wanted - carried() - amount }
