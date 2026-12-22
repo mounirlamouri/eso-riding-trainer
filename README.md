@@ -12,4 +12,5 @@ An Elder Scrolls Online (PC) addon that takes care of the daily riding lesson.
   at once if CraftStore already knows it.
 
 Settings: Settings > Addons > Riding Trainer. Needs LibAddonMenu-2.0.
-Part of the Trainer family with [Alchemy Trainer](https://github.com/mounirlamouri/eso-alchemy-trainer).
+Part of the Trainer family with [Alchemy Trainer](https://github.com/mounirlamouri/eso-alchemy-trainer)
+and [Provisioning Trainer](https://github.com/mounirlamouri/eso-provisioning-trainer).
