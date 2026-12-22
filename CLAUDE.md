@@ -47,8 +47,8 @@ The bank transfer runs on the bank scene's SCENE_HIDING: the interaction ends at
 gold taken on leaving the bank (2,000g, making 3,000g for 6 lessons), one automatic lesson (Stamina 44 to 47),
 stats and next reset saved, no errors. The user confirmed the banner and the stable window closing.
 2026-12-22: `/ridetrain` listed both characters as expected; second automatic lesson after the daily reset
-(Stamina 47 to 50); 1,000g taken at the bank; no errors. The user tried the settings panel; the saved values are
-the defaults, so a changed setting being kept has not been seen in the data.
+(Stamina 47 to 50); 1,000g taken at the bank; no errors. Settings: changing the order updates the banner at once
+(user), the new order was saved, and Fast Learner's first lesson followed it (Speed 0 to 3, two skills waiting).
 Added after that: a chat line when the bank is empty and gold is missing (asked by the user); tested on the
 fake client only.
 Still to check: the gamepad mode, a bank short of gold or empty.
