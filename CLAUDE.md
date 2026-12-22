@@ -46,7 +46,10 @@ The bank transfer runs on the bank scene's SCENE_HIDING: the interaction ends at
 0.1.0 installed on this PC 2026-12-21. Verified in game that day (log and saved data, Egg-Had-a-Dent):
 gold taken on leaving the bank (2,000g, making 3,000g for 6 lessons), one automatic lesson (Stamina 44 to 47),
 stats and next reset saved, no errors. The user confirmed the banner and the stable window closing.
-Still to check: `/ridetrain` and the settings panel (the user will), the gamepad mode.
+2026-12-22: `/ridetrain` listed both characters as expected; second automatic lesson after the daily reset
+(Stamina 47 to 50); 1,000g taken at the bank; no errors. The user tried the settings panel; the saved values are
+the defaults, so a changed setting being kept has not been seen in the data.
+Still to check: the gamepad mode, a bank short of gold.
 
 ## Facts found (C:/src/esoui 12.1.7, UESP)
 - `GetRidingStats`, `GetTimeUntilCanBeTrained` and `TrainRiding` act on the logged-in character only.
