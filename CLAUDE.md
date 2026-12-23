@@ -57,7 +57,9 @@ now shorter (LibAddonMenu fixes a dropdown at a third of the panel); they fit in
 Still to check: the gamepad mode, a bank short of gold or empty.
 
 ## Release
-1.0.0 prepared and checked in game 2026-12-23 (loads, `/ridetrain`, log), not uploaded. `docs/esoui-description.txt` is the page text, `docs/screenshots/` the
+1.0.0 checked in game and uploaded to ESOUI 2026-12-23 (Character Advancement, id 5285), waiting for a moderator:
+https://www.esoui.com/downloads/info5285-RidingTrainer.html. Once approved: link it in the README, and drop "Not yet
+released" from the GitHub description. `docs/esoui-description.txt` is the page text, `docs/screenshots/` the
 images (banner, chat, settings), the zip comes from `py -3 core/tools/build.py --zip`. The upload steps are in
 Alchemy Trainer's CLAUDE.md, "Releasing an update on ESOUI".
 LibDebugLogger is not declared in the manifest or the page (the user asked, 2026-12-23): `core/Core.lua` looks it up
