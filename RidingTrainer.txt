@@ -1,7 +1,7 @@
 ## Title: Riding Trainer
 ## Author: mawneer
-## Version: 0.1.0
-## AddOnVersion: 100
+## Version: 1.0.0
+## AddOnVersion: 10000
 ## APIVersion: 101051
 ## Description: Trains riding skills for you at the stablemaster, shows a banner until today's lesson is done, and brings the gold for it from the bank.
 ## SavedVariables: RidingTrainer_SV

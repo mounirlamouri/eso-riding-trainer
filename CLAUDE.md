@@ -56,6 +56,18 @@ fake client only.
 now shorter (LibAddonMenu fixes a dropdown at a third of the panel); they fit in game.
 Still to check: the gamepad mode, a bank short of gold or empty.
 
+## Release
+1.0.0 prepared 2026-12-23, not uploaded. `docs/esoui-description.txt` is the page text, `docs/screenshots/` the
+images (banner, chat, settings), the zip comes from `py -3 core/tools/build.py --zip`. The upload steps are in
+Alchemy Trainer's CLAUDE.md, "Releasing an update on ESOUI".
+
+## After 1.0 (the user's ideas, 2026-12-23, nothing decided)
+- Translations.
+- Gamepad and console support.
+- An optional on-screen alert at login.
+- The consumable lessons that raise a riding skill. `UseItem` is a protected function.
+- Perhaps drop CraftStore: it is optional already, used only for characters not yet played with the addon.
+
 ## Facts found (C:/src/esoui 12.1.7, UESP)
 - `GetRidingStats`, `GetTimeUntilCanBeTrained` and `TrainRiding` act on the logged-in character only.
   `GetCharacterInfo(i)` lists the others (name, level, class, id) without riding data: save each
