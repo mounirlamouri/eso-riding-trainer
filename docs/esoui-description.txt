@@ -6,7 +6,7 @@ Riding Trainer takes care of the daily riding lesson: it reminds you, brings the
 [list]
 [*][b]Reminds you.[/b] A banner at the top of the screen, above the compass, says which skill is next. It stays until the character has trained, and comes back when the next lesson is ready.
 [*][b]Trains for you.[/b] Talk to a stablemaster when a lesson is ready: it opens the stable, trains the next skill in your order and closes the window. When no lesson is ready, or you can't pay for it, the stablemaster works as usual.
-[*][b]Brings the gold.[/b] When you leave the bank, it takes out what the character is missing for its lessons: for every lesson left, for one lesson, or nothing, as you choose. It never puts gold into the bank, and it tells you when the bank doesn't have enough.
+[*][b]Brings the gold.[/b] When you leave the bank, it takes out what the character is missing for its lessons: for every lesson left, for one lesson, or nothing, as you choose. With the gold for every lesson on it, you can park an alt in front of a stable and train it in a few seconds every day, without going back to the bank. It never puts gold into the bank, and it tells you when the bank doesn't have enough.
 [*][b]Knows your other characters.[/b] [i]/ridetrain[/i] lists the characters still training: their skills, the lessons and gold left, and whether a lesson is ready.
 [/list]
 The price of a lesson and the points it gives are read from the game. Once a character is fully trained, the addon does nothing on it.
@@ -32,8 +32,8 @@ In Settings > Addons > Riding Trainer, for all your characters:
 
 [size=3][b]Dependencies[/b][/size]
 [b]Requires:[/b] [url=https://www.esoui.com/downloads/info7-LibAddonMenu.html]LibAddonMenu-2.0[/url].
-[b]Optional:[/b] [url=https://www.esoui.com/downloads/info1590-CraftStore]CraftStore[/url] (its data on characters you haven't played with Riding Trainer yet), [url=https://www.esoui.com/downloads/info2275-LibDebugLogger.html]LibDebugLogger[/url] (keeps a log of what the addon printed).
+[b]Optional:[/b] [url=https://www.esoui.com/downloads/info1590-CraftStore]CraftStore[/url] (its data on characters you haven't played with Riding Trainer yet).
 
-[b]AI disclosure:[/b] this addon was written with the help of an AI coding assistant (Claude). I review every change and test it in game.
+[b]AI disclosure:[/b] this addon was written with the help of an AI coding assistant. I review every change and test it in game.
 
-Source code and issues: [url=https://github.com/mounirlamouri/eso-riding-trainer]github.com/mounirlamouri/eso-riding-trainer[/url] (GPL-3.0). From the same author: [url=https://www.esoui.com/downloads/info5194-AlchemyTrainer.html]Alchemy Trainer[/url].
+Source code and issues: [url=https://github.com/mounirlamouri/eso-riding-trainer]github.com/mounirlamouri/eso-riding-trainer[/url] (GPL-3.0).
