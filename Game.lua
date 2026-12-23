@@ -21,7 +21,6 @@ local withdrawal -- gold asked from the bank, until it arrives
 local active     -- the character is in the world, so its riding stats are real
 
 local function skillName(skill) return GetString("SI_RIDINGTRAINTYPE", TYPES[skill]) end
-Game.SkillName = skillName
 
 local function carried() return GetCurrencyAmount(CURT_MONEY, CURRENCY_LOCATION_CHARACTER) end
 

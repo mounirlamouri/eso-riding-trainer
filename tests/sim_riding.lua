@@ -92,6 +92,6 @@ local n = #RIDE.transfers RIDE.VisitBank() eq(#RIDE.transfers, n, "no gold")
 
 -- Settings.
 local c = FAKE.lam.controls
-eq(c[1].default, "carry-speed-stamina", "default order") eq(c[1].choices[1], "Carry Capacity, Speed, Stamina", "readable")
+eq(c[1].default, "carry-speed-stamina", "default order") eq(c[1].choices[1], "Carry, Speed, Stamina", "readable")
 eq(c[2].default, "all", "default gold") eq(#c[2].choicesValues, 3, "three choices")
 eq(FAKE.lam.panel.data.author, "mawneer", "author")

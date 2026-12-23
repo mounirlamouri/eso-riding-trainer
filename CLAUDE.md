@@ -52,6 +52,8 @@ stats and next reset saved, no errors. The user confirmed the banner and the sta
 (user), the new order was saved, and Fast Learner's first lesson followed it (Speed 0 to 3, two skills waiting).
 Added after that: a chat line when the bank is empty and gold is missing (asked by the user); tested on the
 fake client only.
+2026-12-23: Carry Capacity trained first when it is first in the order. The settings choices were cut off and are
+now shorter (LibAddonMenu fixes a dropdown at a third of the panel); not yet seen in game.
 Still to check: the gamepad mode, a bank short of gold or empty.
 
 ## Facts found (C:/src/esoui 12.1.7, UESP)
