@@ -11,6 +11,20 @@ An Elder Scrolls Online (PC) addon that takes care of the daily riding lesson.
   left and whether a lesson is ready. A character appears once you have played it with the addon, or
   at once if CraftStore already knows it.
 
-Settings: Settings > Addons > Riding Trainer. Needs LibAddonMenu-2.0.
+Settings: Settings > Addons > Riding Trainer. Needs
+[LibAddonMenu-2.0](https://www.esoui.com/downloads/info7-LibAddonMenu.html).
+
 Part of the Trainer family with [Alchemy Trainer](https://github.com/mounirlamouri/eso-alchemy-trainer)
 and [Provisioning Trainer](https://github.com/mounirlamouri/eso-provisioning-trainer).
+
+## Install
+With [Grimoire](https://github.com/mounirlamouri/grimoire#installation), an open-source addon manager
+for ESO that also installs the libraries it needs, or by hand from
+[ESOUI](https://www.esoui.com/downloads/info5285-RidingTrainer.html). To run the latest code from
+GitHub instead, clone it with its submodule straight into your AddOns folder, under the addon's name:
+```
+cd "Documents/Elder Scrolls Online/live/AddOns"
+git clone --recurse-submodules https://github.com/mounirlamouri/eso-riding-trainer RidingTrainer
+```
+GitHub's "Download ZIP" leaves out the `core/` folder, so the addon would not load. To update:
+`git pull --recurse-submodules`.
