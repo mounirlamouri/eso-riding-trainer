@@ -71,7 +71,8 @@ now shorter (LibAddonMenu fixes a dropdown at a third of the panel); they fit in
 times; new order saved, no errors in the log. Not released yet: after 1.0.0.
 A bank short of gold or empty: counted as tested (user, 2026-12-28). Login alert seen in the log
 the same day: "another character / Egg-Had-a-Dent", then on that character "this character / Stamina 59 to 60".
-Still to see in game: the alert with several characters, and turned off; the banner options in both modes.
+Banner options tested (user, same day): no errors in the log.
+Not seen in the log, only on the fake client: the alert with several characters.
 
 ## Release
 1.0.0 checked in game and uploaded to ESOUI 2026-12-23 (Character Advancement, id 5285), approved the same day:
