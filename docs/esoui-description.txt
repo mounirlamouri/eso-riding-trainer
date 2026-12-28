@@ -12,7 +12,7 @@ Riding Trainer takes care of the daily riding lesson: it reminds you, brings the
 The price of a lesson and the points it gives are read from the game. Once a character is fully trained, the addon does nothing on it.
 
 [size=3][b]Settings[/b][/size]
-In Settings > Addons > Riding Trainer, for all your characters:
+In Settings > Addons > Riding Trainer (in gamepad mode, Options > Riding Trainer), for all your characters:
 [list]
 [*][b]Train in this order:[/b] Carry (Capacity), Speed, Stamina by default. Each skill is trained to its maximum before the next one.
 [*][b]Gold to carry when leaving the bank:[/b] every lesson left (default), one lesson, or do not carry gold.
@@ -27,7 +27,7 @@ In Settings > Addons > Riding Trainer, for all your characters:
 
 [size=3][b]Limits[/b][/size]
 [list]
-[*]PC only, and messages are in English. Not tested in gamepad mode yet.
+[*]PC only, and messages are in English.
 [/list]
 
 [size=3][b]Dependencies[/b][/size]

@@ -1,0 +1,4 @@
+[b]Next version[/b]
+[list]
+[*]Settings can be changed in gamepad mode: Options > Riding Trainer.
+[/list]

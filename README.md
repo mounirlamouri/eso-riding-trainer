@@ -11,7 +11,7 @@ An Elder Scrolls Online (PC) addon that takes care of the daily riding lesson.
   left and whether a lesson is ready. A character appears once you have played it with the addon, or
   at once if CraftStore already knows it.
 
-Settings: Settings > Addons > Riding Trainer. Needs
+Settings: Settings > Addons > Riding Trainer; in gamepad mode, Options > Riding Trainer. Needs
 [LibAddonMenu-2.0](https://www.esoui.com/downloads/info7-LibAddonMenu.html).
 
 Part of the Trainer family with [Alchemy Trainer](https://github.com/mounirlamouri/eso-alchemy-trainer)

@@ -44,7 +44,8 @@ controls in gamepad mode.
 Gamepad settings: LibAddonMenu draws in the keyboard menu only, and on PC neither its LibHarvensAddonSettings
 conversion nor that library's own gamepad menu is loaded (console only). So `Gamepad.lua` adds an entry to the
 gamepad Options menu with `GAMEPAD_OPTIONS:RegisterCustomCategory`, which the game uses for Controls and Add-Ons,
-and opens a parametric dialog. To check in game: changing key bindings in gamepad mode still works (taint).
+and opens a parametric dialog. No other installed addon does this on PC. Key bindings after opening the entry:
+never explicitly confirmed; the first thing to try if a player reports a blocked action there (taint).
 The bank transfer runs on the bank scene's SCENE_HIDING: the interaction ends at SCENE_HIDDEN
 (interactscene.lua). If the game itself ends the interaction (combat), nothing can be taken.
 
@@ -59,12 +60,14 @@ Added after that: a chat line when the bank is empty and gold is missing (asked 
 fake client only.
 2026-12-23: Carry Capacity trained first when it is first in the order. The settings choices were cut off and are
 now shorter (LibAddonMenu fixes a dropdown at a third of the panel); they fit in game.
-2026-12-28: automatic training works in gamepad mode (user).
-Still to check: the gamepad settings entry (below), a bank short of gold or empty.
+2026-12-28: gamepad mode done (user): automatic training and the settings entry work, options changed several
+times; new order saved, no errors in the log. Not released yet: after 1.0.0.
+Still to check: a bank short of gold or empty.
 
 ## Release
 1.0.0 checked in game and uploaded to ESOUI 2026-12-23 (Character Advancement, id 5285), approved the same day:
-https://www.esoui.com/downloads/info5285-RidingTrainer.html. `docs/esoui-description.txt` is the page text, `docs/screenshots/` the
+https://www.esoui.com/downloads/info5285-RidingTrainer.html. `docs/esoui-description.txt` is the page text
+(already says gamepad mode works: update the live page with the next release, not before), `docs/screenshots/` the
 images (banner, chat, settings), the zip comes from `py -3 core/tools/build.py --zip`. The upload steps are in
 Alchemy Trainer's CLAUDE.md, "Releasing an update on ESOUI".
 LibDebugLogger is not declared in the manifest or the page (the user asked, 2026-12-23): `core/Core.lua` looks it up
@@ -72,7 +75,7 @@ at the first chat line, after every addon has loaded, so the log still works whe
 
 ## After 1.0 (the user's ideas, 2026-12-23, nothing decided)
 - Translations.
-- Console support (gamepad mode on PC: started 2026-12-28, see Code).
+- Console upload, later (user, 2026-12-28). Gamepad mode on PC is done.
 - An optional on-screen alert at login.
 - The consumable lessons that raise a riding skill. `UseItem` is a protected function.
 - Perhaps drop CraftStore: it is optional already, used only for characters not yet played with the addon.
