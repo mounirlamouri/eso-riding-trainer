@@ -90,8 +90,8 @@ at the first chat line, after every addon has loaded, so the log still works whe
 ## After 1.0 (the user's ideas, 2026-12-23, nothing decided)
 - Translations: French first (user, 2026-12-28), written that day, not seen in game yet. Next: the other five, with
   `docs/translation-terms.md`, the words that must match the game. The game's strings per language: `C:/src/esoui/esoui/lang/`.
-  French, Spanish, Russian and Chinese: the game's word for "lesson" is still to be read in the Crown Store; French says
-  "entraînement" for now.
+  French says "leçon" (user, 2026-12-28), as "leçon d'équitation" (mine). Spanish, Russian and Chinese: the game's word
+  for "lesson" is still to be read in the Crown Store.
 - GitHub issues 1 (one week of lessons) and 2 (finish date in `/ridetrain`): not now (user, 2026-12-28).
 - Console upload, later (user, 2026-12-28). Gamepad mode on PC is done.
 - The consumable lessons that raise a riding skill. `UseItem` is a protected function.
