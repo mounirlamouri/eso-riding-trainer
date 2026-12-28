@@ -59,8 +59,8 @@ French, Spanish, Russian and Chinese confirmed by the user in the game, 2026-12-
 
 The addon says "lesson" everywhere, but the game's English interface never does.
 
-- German: "Reitstunden" is the name of the training tab (`SI_STABLE_STABLES_TAB`).
-- Japanese: "レッスン" is used in the tooltips about training.
+- German: "Reitstunde": the game's training tab is "Reitstunden" (`SI_STABLE_STABLES_TAB`). To compare with a crown lesson.
+- Japanese: "レッスン", from the tooltips about training. We write "騎乗レッスン", like "騎乗スキル". To compare with a crown lesson.
 - French: "leçon" (the user, 2026-12-28). We write "leçon d'équitation": the game's training tab is "Entraîneur
   d'équitation" (`SI_STABLE_STABLES_TAB`). The skills stay "compétences de monture".
 - Spanish: "lección" (the user, 2026-12-28). We write "lección de montar", like "habilidad de montar" and the game's
@@ -87,6 +87,7 @@ The addon says "lesson" everywhere, but the game's English interface never does.
 - Gold: the "g" of "500g" is English only (`gold` in `Localization/`). See "An amount of gold" in section 2. `<<F:1>>` puts the
   thousands separator of the language.
 - Russian: "еще", never "ещё"; "зол." brings its own full stop, so the sentence does not add one after it.
+- Japanese: half-width ": ", "( )" and ", ", no word for "and" in lists. Chinese: full-width punctuation, "、" in lists.
 - Plurals: use the game's `<<1[one/many]>>` (three forms in Russian), not an added "s".
 
 ## 7. Not translated

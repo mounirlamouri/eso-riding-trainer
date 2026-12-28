@@ -6,7 +6,7 @@ function ZO_CommaDelimitNumber(amount)
 end
 function zo_strformat(text, ...)
     local values, language = { ... }, GetCVar("language.2")
-    local separator = (language == "fr" or language == "es" or language == "ru") and "\194\160" or ","
+    local separator = ({ fr = "\194\160", es = "\194\160", ru = "\194\160", de = "." })[language] or ","
     local function value(i) return assert(values[tonumber(i)], "no value " .. i .. " for: " .. tostring(text)) end
     text = text:gsub("<<(%d)%[([^%]]*)%]>>", function(i, choices)
         local n, forms = value(i), {}

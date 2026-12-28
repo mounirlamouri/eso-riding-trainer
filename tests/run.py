@@ -18,7 +18,9 @@ SIMS = [("RidingTrainer", "tests/sim_setup.lua", "tests/sim_riding.lua"),
         ("RidingTrainer", "tests/sim_setup_fr.lua", "tests/sim_french.lua"),
         ("RidingTrainer", "tests/sim_setup_es.lua", "tests/sim_spanish.lua"),
         ("RidingTrainer", "tests/sim_setup_ru.lua", "tests/sim_russian.lua"),
-        ("RidingTrainer", "tests/sim_setup_zh.lua", "tests/sim_chinese.lua")]
+        ("RidingTrainer", "tests/sim_setup_zh.lua", "tests/sim_chinese.lua"),
+        ("RidingTrainer", "tests/sim_setup_de.lua", "tests/sim_german.lua"),
+        ("RidingTrainer", "tests/sim_setup_jp.lua", "tests/sim_japanese.lua")]
 
 if __name__ == "__main__":
     os.chdir(ROOT)  # the simulation loads the addon again for each login

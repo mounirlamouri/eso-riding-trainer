@@ -88,9 +88,9 @@ LibDebugLogger is not declared in the manifest or the page (the user asked, 2026
 at the first chat line, after every addon has loaded, so the log still works when it is installed.
 
 ## After 1.0 (the user's ideas, 2026-12-23, nothing decided)
-- Translations: French, Spanish and Russian tested in game (user, 2026-12-28: "all good"). Chinese written that day, not seen
-  in game yet. Next: German and Japanese, with `docs/translation-terms.md`, the words that must match the game. The game's strings per
-  language: `C:/src/esoui/esoui/lang/`.
+- Translations: French, Spanish and Russian tested in game (user, 2026-12-28: "all good"). Chinese,
+  German and Japanese written that day, not confirmed in game yet. `docs/translation-terms.md`: the words that must
+  match the game. The game's strings per language: `C:/src/esoui/esoui/lang/`.
   French says "leçon" (user, 2026-12-28), as "leçon d'équitation" (mine); Spanish "lección" (user), as "lección
   de montar" (mine); Russian "урок верховой езды" (a crown lesson's name). Chinese "课程" (same source), as
   "骑术课程" (mine).

@@ -14,8 +14,8 @@ An Elder Scrolls Online (PC) addon that takes care of the daily riding lesson.
   at once if CraftStore already knows it.
 
 Settings: Settings > Addons > Riding Trainer; in gamepad mode, Options > Riding Trainer. Needs
-[LibAddonMenu-2.0](https://www.esoui.com/downloads/info7-LibAddonMenu.html). In English, Chinese,
-French, Russian and Spanish.
+[LibAddonMenu-2.0](https://www.esoui.com/downloads/info7-LibAddonMenu.html). In all the game's
+languages: English, Chinese, French, German, Japanese, Russian and Spanish.
 
 Part of the Trainer family with [Alchemy Trainer](https://github.com/mounirlamouri/eso-alchemy-trainer)
 and [Provisioning Trainer](https://github.com/mounirlamouri/eso-provisioning-trainer).
