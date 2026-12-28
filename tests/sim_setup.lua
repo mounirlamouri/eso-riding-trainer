@@ -99,3 +99,68 @@ SCENE_MANAGER.ShowBaseScene = function()
 end
 function RIDE.Talk() FAKE.Fire(EVENT_CHATTER_BEGIN, 2, 0) FAKE.Drain() end
 function RIDE.Last() return (FAKE.printed[#FAKE.printed] or ""):gsub("|c%x%x%x%x%x%x", ""):gsub("|r", "") .. "" end
+
+-- Gamepad Options menu and its dialogs, as in zo_options_gamepad.lua and zo_genericdialog_gamepad.lua.
+RIDE.categories, RIDE.dialogs = {}, {}
+GAMEPAD_OPTIONS = { RegisterCustomCategory = function(_, entry) table.insert(RIDE.categories, entry) end }
+SETTING_PANEL_ACCOUNT, ZO_GAMEPAD_OPTIONS_CATEGORY_SORT_ORDER = 9, { [9] = 100 }
+SI_GAMEPAD_SELECT_OPTION, SI_GAMEPAD_BACK_OPTION, GAMEPAD_LEFT_DIALOG_TOOLTIP = 11, 12, 1
+GAMEPAD_DIALOGS = { PARAMETRIC = 2 }
+local color = { UnpackRGB = function() return 1, 1, 1 end }
+ZO_GAMEPAD_COMPONENT_COLORS = { UNSELECTED_INACTIVE = color, SELECTED_ACTIVE = color }
+ZO_GamepadEntryData = { New = function(_, text, icon)
+    return { text = text, icon = icon, SetIconTintOnSelection = function() end }
+end }
+SCREEN_NARRATION_MANAGER = { RegisterDialogDropdown = function() end }
+function ZO_GetDefaultParametricListDropdownNarrationText() end
+GAMEPAD_TOOLTIPS = { LayoutTextBlockTooltip = function(_, _, text) RIDE.tooltip = text end }
+function ZO_GenericGamepadDialog_ShowTooltip() end
+function ZO_GenericGamepadDialog_HideTooltip() RIDE.tooltip = nil end
+function ZO_Dialogs_RegisterCustomDialog(name, info) RIDE.dialogs[name] = info end
+function ZO_Dialogs_ReleaseDialogOnButtonPress(name)
+    assert(RIDE.dialog and RIDE.dialog.name == name, "not open")
+    RIDE.dialog.info.onHidingCallback(RIDE.dialog)
+    RIDE.dialog = nil
+end
+local function fakeDropdown()
+    local d = { items = {}, active = false }
+    for _, name in ipairs({ "SetNormalColor", "SetHighlightedColor", "SetSelectedItemTextColor", "SetSortsItems", "UpdateItems" }) do
+        d[name] = function() end
+    end
+    function d:ClearItems() self.items = {} end
+    function d:CreateItemEntry(name, callback) return { name = name, callback = callback } end
+    function d:AddItem(item) table.insert(self.items, item) end
+    function d:SelectItemByIndex(i, ignoreCallback)
+        local item = assert(self.items[i], "no such item")
+        self.shown = item.name
+        if not ignoreCallback then item.callback(self, item.name, item) end
+    end
+    function d:Activate() self.active = true end
+    function d:Deactivate() self.active = false end
+    return d
+end
+function ZO_Dialogs_ShowGamepadDialog(name)
+    local dialog = { name = name, info = assert(RIDE.dialogs[name], "unknown dialog"), rows = {}, target = 1 }
+    dialog.entryList = {
+        GetTargetData = function() return dialog.rows[dialog.target].data end,
+        GetTargetControl = function() return dialog.rows[dialog.target].control end,
+    }
+    function dialog:setupFunc()
+        for i, row in ipairs(self.info.parametricList) do
+            local data = { dialog = self }
+            for k, v in pairs(row.templateData) do data[k] = v end
+            self.rows[i] = { data = data, control = { dropdown = fakeDropdown() } }
+        end
+        self:Select(1)
+    end
+    function dialog:Select(i) -- moving in the list sets the rows up again
+        self.target = i
+        for j, row in ipairs(self.rows) do row.data.setup(row.control, row.data, i == j) end
+        self.info.parametricListOnSelectionChangedCallback(self, self.entryList, self.rows[i].data)
+    end
+    function dialog:Press(keybind)
+        for _, button in ipairs(self.info.buttons) do if button.keybind == keybind then button.callback(self) end end
+    end
+    RIDE.dialog = dialog
+    dialog.info.setup(dialog)
+end

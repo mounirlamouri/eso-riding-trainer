@@ -15,4 +15,5 @@ Characters.lua
 Banner.lua
 Game.lua
 Panel.lua
+Gamepad.lua
 Main.lua

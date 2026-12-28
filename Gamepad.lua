@@ -1,0 +1,83 @@
+-- The same settings in gamepad mode: Options > Riding Trainer. LibAddonMenu draws its panel in the
+-- keyboard menu only, so this adds an entry to the gamepad Options menu, opening a dialog with the
+-- dropdowns of Panel.Controls().
+
+local NS = RidingTrainer
+NS.Gamepad = {}
+local Gamepad = NS.Gamepad
+
+local DIALOG = NS.name .. "Settings"
+local IGNORE_CALLBACK = true
+
+local function releaseDropdown(dialog)
+    local control = dialog.entryList:GetTargetControl()
+    if control and control.dropdown then control.dropdown:Deactivate() end
+end
+
+local function setupDropdown(dropdown, setting, selected, dialog)
+    dropdown:SetNormalColor(ZO_GAMEPAD_COMPONENT_COLORS.UNSELECTED_INACTIVE:UnpackRGB())
+    dropdown:SetHighlightedColor(ZO_GAMEPAD_COMPONENT_COLORS.SELECTED_ACTIVE:UnpackRGB())
+    dropdown:SetSelectedItemTextColor(selected)
+    dropdown:SetSortsItems(false)
+    dropdown:ClearItems()
+    local current
+    for i, value in ipairs(setting.choicesValues) do
+        dropdown:AddItem(dropdown:CreateItemEntry(setting.choices[i], function() setting.setFunc(value) end))
+        if value == setting.getFunc() then current = i end
+    end
+    dropdown:UpdateItems()
+    dropdown:SelectItemByIndex(current or 1, IGNORE_CALLBACK)
+    SCREEN_NARRATION_MANAGER:RegisterDialogDropdown(dialog, dropdown)
+end
+
+local function row(setting)
+    return {
+        template = "ZO_GamepadDropdownItem",
+        header = setting.name,
+        templateData = {
+            setup = function(control, data, selected) setupDropdown(control.dropdown, setting, selected, data.dialog) end,
+            callback = function(dialog) dialog.entryList:GetTargetControl().dropdown:Activate() end,
+            tooltip = setting.tooltip,
+            narrationText = ZO_GetDefaultParametricListDropdownNarrationText,
+        },
+    }
+end
+
+function Gamepad.Init()
+    if not GAMEPAD_OPTIONS then return end
+    local rows = {}
+    for i, setting in ipairs(NS.Panel.Controls()) do rows[i] = row(setting) end
+
+    ZO_Dialogs_RegisterCustomDialog(DIALOG, {
+        blockDialogReleaseOnPress = true, -- choosing a value keeps the dialog open
+        gamepadInfo = { dialogType = GAMEPAD_DIALOGS.PARAMETRIC },
+        title = { text = NS.title },
+        setup = function(dialog) dialog:setupFunc() end,
+        parametricList = rows,
+        parametricListOnSelectionChangedCallback = function(dialog, _, data)
+            if data and data.tooltip then
+                GAMEPAD_TOOLTIPS:LayoutTextBlockTooltip(GAMEPAD_LEFT_DIALOG_TOOLTIP, data.tooltip)
+                ZO_GenericGamepadDialog_ShowTooltip(dialog)
+            else
+                ZO_GenericGamepadDialog_HideTooltip(dialog)
+            end
+        end,
+        buttons = {
+            { keybind = "DIALOG_PRIMARY", text = SI_GAMEPAD_SELECT_OPTION,
+              callback = function(dialog)
+                  local data = dialog.entryList:GetTargetData()
+                  if data then data.callback(dialog) end
+              end },
+            { keybind = "DIALOG_NEGATIVE", text = SI_GAMEPAD_BACK_OPTION,
+              callback = function() ZO_Dialogs_ReleaseDialogOnButtonPress(DIALOG) end },
+        },
+        onHidingCallback = releaseDropdown,
+        noChoiceCallback = releaseDropdown,
+    })
+
+    local entry = ZO_GamepadEntryData:New(NS.title, "EsoUI/Art/Mounts/Gamepad/gp_ridingSkill_speed.dds")
+    entry:SetIconTintOnSelection(true)
+    entry.sortOrder = ZO_GAMEPAD_OPTIONS_CATEGORY_SORT_ORDER[SETTING_PANEL_ACCOUNT] + 2 -- after Add-Ons
+    entry.callback = function() ZO_Dialogs_ShowGamepadDialog(DIALOG) end
+    GAMEPAD_OPTIONS:RegisterCustomCategory(entry)
+end

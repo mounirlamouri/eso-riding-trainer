@@ -95,3 +95,23 @@ local c = FAKE.lam.controls
 eq(c[1].default, "carry-speed-stamina", "default order") eq(c[1].choices[1], "Carry, Speed, Stamina", "readable")
 eq(c[2].default, "all", "default gold") eq(#c[2].choicesValues, 3, "three choices")
 eq(FAKE.lam.panel.data.author, "mawneer", "author")
+
+-- Gamepad mode: an entry in the Options menu opens the same settings.
+eq(#RIDE.categories, 1, "one entry")
+eq(RIDE.categories[1].text, "Riding Trainer", "entry name") eq(RIDE.categories[1].sortOrder, 102, "after Add-Ons")
+NS.settings.order, NS.settings.bankGold = "speed-carry-stamina", "all"
+RIDE.categories[1].callback()
+local dialog = RIDE.dialog
+eq(#dialog.rows, 2, "both settings")
+local order, gold = dialog.rows[1].control.dropdown, dialog.rows[2].control.dropdown
+eq(#order.items, 6, "six orders") eq(order.shown, "Speed, Carry, Stamina", "current order shown")
+eq(gold.shown, "Every lesson left", "current gold shown")
+check(RIDE.tooltip:find("Carry Capacity", 1, true), "tooltip of the order")
+dialog:Press("DIALOG_PRIMARY") eq(order.active, true, "opens the dropdown") eq(gold.active, false, "only that one")
+order:SelectItemByIndex(1) eq(NS.settings.order, "carry-speed-stamina", "order saved")
+order:Deactivate()
+dialog:Select(2) eq(order.shown, "Carry, Speed, Stamina", "kept while moving")
+check(RIDE.tooltip:find("never put into the bank", 1, true), "tooltip of the gold")
+dialog:Press("DIALOG_PRIMARY") gold:SelectItemByIndex(3) eq(NS.settings.bankGold, "none", "gold saved")
+eq(NS.settings.order, "carry-speed-stamina", "the other is untouched")
+dialog:Press("DIALOG_NEGATIVE") eq(RIDE.dialog, nil, "back closes") eq(gold.active, false, "dropdown closed too")
