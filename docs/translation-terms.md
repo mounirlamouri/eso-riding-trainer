@@ -36,7 +36,7 @@ Inside sentences they take the grammar of the sentence ("d'or", "золота").
 
 Stablemaster, as written under the character's name in the world. Not in the interface text: taken from the addon
 Collectibles Tracker 3.6.8, which lists it under what looks like the game's own text id (`76200101-0-19`).
-French and Spanish confirmed by the user in the game, 2026-12-28.
+French, Spanish and Russian confirmed by the user in the game, 2026-12-28.
 
 | Term | English | German | French | Spanish | Russian | Japanese | Chinese |
 |---|---|---|---|---|---|---|---|
@@ -65,7 +65,9 @@ The addon says "lesson" everywhere, but the game's English interface never does.
   d'équitation" (`SI_STABLE_STABLES_TAB`). The skills stay "compétences de monture".
 - Spanish: "lección" (the user, 2026-12-28). We write "lección de montar", like "habilidad de montar" and the game's
   training tab, "Entrenamiento de montar".
-- Russian, Chinese: no such word in the interface text. The Crown Store sells "Crown Lesson: Riding
+- Russian: "урок верховой езды", read on a crown lesson (the user's screenshot, 2026-12-28): "Кронный урок верховой езды —
+  Грузоподъемность".
+- Chinese: no such word in the interface text. The Crown Store sells "Crown Lesson: Riding
   Speed", so the game has an official word; it has to be read in the game. Until then, say "training" as in section 3.
 
 ## 5. Where the game does not agree with itself
@@ -83,6 +85,7 @@ The addon says "lesson" everywhere, but the game's English interface never does.
   Spanish and Russian (`SI_DIGIT_GROUP_SEPARATOR`).
 - Gold: the "g" of "500g" is English only (`gold` in `Localization/`). See "An amount of gold" in section 2. `<<F:1>>` puts the
   thousands separator of the language.
+- Russian: "еще", never "ещё"; "зол." brings its own full stop, so the sentence does not add one after it.
 - Plurals: use the game's `<<1[one/many]>>` (three forms in Russian), not an added "s".
 
 ## 7. Not translated

@@ -3,6 +3,6 @@
 [*]Settings can be changed in gamepad mode: Options > Riding Trainer.
 [*]An alert at login names the characters with a riding lesson ready. It can be turned off in the settings.
 [*]The banner can be moved, hidden in combat or turned off.
-[*]French and Spanish translations.
+[*]French, Russian and Spanish translations.
 [*]The skill order is now two settings, "Train first" and "Train second", with the game's own skill names. Your order is kept.
 [/list]
