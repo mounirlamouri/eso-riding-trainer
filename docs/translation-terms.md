@@ -35,7 +35,8 @@ Done everywhere, including the skill order settings. The buttons of the gamepad 
 Inside sentences they take the grammar of the sentence ("d'or", "золота").
 
 Stablemaster, as written under the character's name in the world. Not in the interface text: taken from the addon
-Collectibles Tracker 3.6.8, which lists it under what looks like the game's own text id (`76200101-0-19`). French confirmed by the user, 2026-12-28.
+Collectibles Tracker 3.6.8, which lists it under what looks like the game's own text id (`76200101-0-19`).
+French and Spanish confirmed by the user in the game, 2026-12-28.
 
 | Term | English | German | French | Spanish | Russian | Japanese | Chinese |
 |---|---|---|---|---|---|---|---|
@@ -62,7 +63,9 @@ The addon says "lesson" everywhere, but the game's English interface never does.
 - Japanese: "レッスン" is used in the tooltips about training.
 - French: "leçon" (the user, 2026-12-28). We write "leçon d'équitation": the game's training tab is "Entraîneur
   d'équitation" (`SI_STABLE_STABLES_TAB`). The skills stay "compétences de monture".
-- Spanish, Russian, Chinese: no such word in the interface text. The Crown Store sells "Crown Lesson: Riding
+- Spanish: "lección" (the user, 2026-12-28). We write "lección de montar", like "habilidad de montar" and the game's
+  training tab, "Entrenamiento de montar".
+- Russian, Chinese: no such word in the interface text. The Crown Store sells "Crown Lesson: Riding
   Speed", so the game has an official word; it has to be read in the game. Until then, say "training" as in section 3.
 
 ## 5. Where the game does not agree with itself

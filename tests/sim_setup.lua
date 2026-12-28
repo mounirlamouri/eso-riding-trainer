@@ -11,7 +11,8 @@ CHATTER_START_STABLE, INTERACTION_STABLE = 77, 16
 CT_BACKDROP, CT_TEXTURE, TOP, LEFT, RIGHT = 2, 3, 1, 2, 8
 
 dofile("tests/fake_text.lua") -- run.py runs from the repository's root
-local NAMES = LANGUAGE == "fr" and { "Vitesse", "Capacité de port", "Vigueur" } or { "Speed", "Carry Capacity", "Stamina" }
+local NAMES = ({ fr = { "Vitesse", "Capacité de port", "Vigueur" }, es = { "Velocidad", "Capacidad de carga", "Aguante" } })[LANGUAGE]
+    or { "Speed", "Carry Capacity", "Stamina" }
 local KEYS = { "speed", "carry", "stamina" }
 function GetString(_, i) return NAMES[i] or "" end
 function GetRidingStats() return RIDE.carry, 60, RIDE.stamina, 60, RIDE.speed, 60 end

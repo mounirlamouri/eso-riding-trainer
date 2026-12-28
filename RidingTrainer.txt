@@ -12,6 +12,7 @@ Namespace.lua
 # English first; a translation does nothing in another language.
 Localization/en.lua
 Localization/fr.lua
+Localization/es.lua
 core/Core.lua
 Logic.lua
 Characters.lua

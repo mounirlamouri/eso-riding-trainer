@@ -15,7 +15,8 @@ import check_localization  # noqa: E402
 SUITES = [("RidingTrainer", ["tests/fake_text.lua", "Namespace.lua", "Localization/en.lua", "Logic.lua"],
            ["tests/logic_test.lua"])]
 SIMS = [("RidingTrainer", "tests/sim_setup.lua", "tests/sim_riding.lua"),
-        ("RidingTrainer", "tests/sim_setup_fr.lua", "tests/sim_french.lua")]
+        ("RidingTrainer", "tests/sim_setup_fr.lua", "tests/sim_french.lua"),
+        ("RidingTrainer", "tests/sim_setup_es.lua", "tests/sim_spanish.lua")]
 
 if __name__ == "__main__":
     os.chdir(ROOT)  # the simulation loads the addon again for each login

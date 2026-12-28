@@ -29,7 +29,7 @@ In Settings > Addons > Riding Trainer (in gamepad mode, Options > Riding Trainer
 
 [size=3][b]Limits[/b][/size]
 [list]
-[*]PC only, in English and French. Other languages show the addon's own text in English.
+[*]PC only, in English, French and Spanish. Other languages show the addon's own text in English.
 [/list]
 
 [size=3][b]Dependencies[/b][/size]
