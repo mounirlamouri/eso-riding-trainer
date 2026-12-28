@@ -14,7 +14,7 @@ The price of a lesson and the points it gives are read from the game. Once a cha
 [size=3][b]Settings[/b][/size]
 In Settings > Addons > Riding Trainer (in gamepad mode, Options > Riding Trainer), for all your characters:
 [list]
-[*][b]Train in this order:[/b] Carry (Capacity), Speed, Stamina by default. Each skill is trained to its maximum before the next one.
+[*][b]Train first, train second:[/b] Carry Capacity, then Speed by default; Stamina comes last. Each skill is trained to its maximum before the next one.
 [*][b]Gold to carry when leaving the bank:[/b] every lesson left (default), one lesson, or do not carry gold.
 [*][b]Alert at login:[/b] on by default.
 [*][b]Banner:[/b] turn it off, hide it in combat, or move it anywhere on the screen. It shows as a preview while the settings are open.
@@ -29,7 +29,7 @@ In Settings > Addons > Riding Trainer (in gamepad mode, Options > Riding Trainer
 
 [size=3][b]Limits[/b][/size]
 [list]
-[*]PC only, and messages are in English.
+[*]PC only, in English and French. Other languages show the addon's own text in English.
 [/list]
 
 [size=3][b]Dependencies[/b][/size]

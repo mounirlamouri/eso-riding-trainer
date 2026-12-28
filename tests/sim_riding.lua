@@ -92,8 +92,14 @@ local n = #RIDE.transfers RIDE.VisitBank() eq(#RIDE.transfers, n, "no gold")
 
 -- Settings.
 local c = FAKE.lam.controls
-eq(c[1].default, "carry-speed-stamina", "default order") eq(c[1].choices[1], "Carry, Speed, Stamina", "readable")
-eq(c[2].default, "all", "default gold") eq(#c[2].choicesValues, 3, "three choices")
+eq(c[1].default .. " " .. c[2].default, "carry speed", "default order")
+eq(table.concat(c[1].choices, ", "), "Carry Capacity, Speed, Stamina", "the game's names")
+for _, order in ipairs({ "speed-stamina-carry", "stamina-carry-speed", "speed-carry-stamina" }) do
+    NS.settings.order = order -- "Reset to defaults" sets every control to its default
+    c[1].setFunc(c[1].default) c[2].setFunc(c[2].default)
+    eq(NS.settings.order, "carry-speed-stamina", "defaults from " .. order)
+end
+eq(c[3].default, "all", "default gold") eq(#c[3].choicesValues, 3, "three choices")
 eq(FAKE.lam.panel.data.author, "mawneer", "author")
 
 -- Gamepad mode: an entry in the Options menu opens the same settings.
@@ -102,24 +108,25 @@ eq(RIDE.categories[1].text, "Riding Trainer", "entry name") eq(RIDE.categories[1
 NS.settings.order, NS.settings.bankGold = "speed-carry-stamina", "all"
 RIDE.categories[1].callback()
 local dialog = RIDE.dialog
-eq(#dialog.rows, 7, "every setting")
-local order, gold = dialog.rows[1].control.dropdown, dialog.rows[2].control.dropdown
-eq(#order.items, 6, "six orders") eq(order.shown, "Speed, Carry, Stamina", "current order shown")
+eq(#dialog.rows, 8, "every setting")
+local order, second, gold = dialog.rows[1].control.dropdown, dialog.rows[2].control.dropdown, dialog.rows[3].control.dropdown
+eq(#order.items, 3, "three skills") eq(order.shown .. ", " .. second.shown, "Speed, Carry Capacity", "current order shown")
 eq(gold.shown, "Every lesson left", "current gold shown")
-check(RIDE.tooltip:find("Carry Capacity", 1, true), "tooltip of the order")
+check(RIDE.tooltip:find("before the next one", 1, true), "tooltip of the order")
 dialog:Press("DIALOG_PRIMARY") eq(order.active, true, "opens the dropdown") eq(gold.active, false, "only that one")
 order:SelectItemByIndex(1) eq(NS.settings.order, "carry-speed-stamina", "order saved")
 order:Deactivate()
-dialog:Select(2) eq(order.shown, "Carry, Speed, Stamina", "kept while moving")
+dialog:Select(2) eq(order.shown, "Carry Capacity", "kept while moving") eq(second.shown, "Speed", "the other one swapped")
+dialog:Select(3)
 check(RIDE.tooltip:find("never put into the bank", 1, true), "tooltip of the gold")
 dialog:Press("DIALOG_PRIMARY") gold:SelectItemByIndex(3) eq(NS.settings.bankGold, "none", "gold saved")
 eq(NS.settings.order, "carry-speed-stamina", "the other is untouched")
-local box = dialog.rows[3].control
-dialog:Select(3) eq(box.text, "Alert at login", "checkbox text") eq(box.checkBox.checked, true, "alert on by default")
+local box = dialog.rows[4].control
+dialog:Select(4) eq(box.text, "Alert at login", "checkbox text") eq(box.checkBox.checked, true, "alert on by default")
 dialog:Press("DIALOG_PRIMARY") eq(NS.settings.loginAlert, false, "alert off")
-dialog:Select(3) eq(box.checkBox.checked, false, "still off")
+dialog:Select(4) eq(box.checkBox.checked, false, "still off")
 dialog:Press("DIALOG_PRIMARY") eq(NS.settings.loginAlert, true, "alert on again")
-dialog:Select(2)
+dialog:Select(3)
 dialog:Press("DIALOG_NEGATIVE") eq(RIDE.dialog, nil, "back closes") eq(gold.active, false, "dropdown closed too")
 
 -- Banner options, with a lesson due (Stamina).
@@ -158,10 +165,10 @@ RIDE.Fight(false) combat.setFunc(false)
 RIDE.categories[1].callback()
 dialog = RIDE.dialog
 eq(RIDE.previews, 1, "gamepad preview") eq(RIDE.hidden, false, "gamepad preview shown")
-local place = dialog.rows[7].control.dropdown
-dialog:Select(7) eq(#place.items, 11, "steps of 10") eq(place.shown, "0", "at the top")
+local place = dialog.rows[8].control.dropdown
+dialog:Select(8) eq(#place.items, 11, "steps of 10") eq(place.shown, "0", "at the top")
 place:SelectItemByIndex(3) eq(NS.settings.bannerY, 20, "moved with a controller") near1(w.y, 6 + 0.2 * 1040, "moved at once")
-down.setFunc(37) dialog:Select(7) eq(#place.items, 12, "a value set with the slider") eq(place.shown, "37", "is shown and kept")
+down.setFunc(37) dialog:Select(8) eq(#place.items, 12, "a value set with the slider") eq(place.shown, "37", "is shown and kept")
 eq(place.items[4].name .. place.items[5].name .. place.items[6].name, "303740", "in order")
 dialog:Press("DIALOG_NEGATIVE") eq(RIDE.previews, 0, "gamepad preview left") eq(RIDE.hidden, true, "gamepad preview gone")
 down.setFunc(0)

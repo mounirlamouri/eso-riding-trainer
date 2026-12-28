@@ -16,11 +16,24 @@ NS.DEFAULTS = {
     characters = {}, -- [server][character id] = { stats, readyAt }
 }
 
--- A dropdown shows about 20 characters (a third of the panel, fixed by LibAddonMenu).
-local SHORT_NAMES = { carry = "Carry", speed = "Speed", stamina = "Stamina" }
+-- One place of the skill order; the third skill is the one left. Two settings and not a list of
+-- orders: a dropdown shows about 20 characters (a third of the panel, fixed by LibAddonMenu).
+local function orderSetting(position, key)
+    local names = {}
+    for i, skill in ipairs(Logic.SKILLS) do names[i] = NS.Game.SkillName(skill) end
+    return { type = "dropdown", name = NS.Say(key), tooltip = NS.Say(key .. "Tip"),
+        choices = names, choicesValues = Logic.SKILLS,
+        getFunc = function() return Logic.At(NS.settings.order, position) end,
+        setFunc = function(v)
+            NS.settings.order = Logic.Place(NS.settings.order, position, v)
+            NS.Game.Refresh()
+        end,
+        default = Logic.At(NS.DEFAULTS.order, position) }
+end
 
 -- A setting of the banner, applied at once.
-local function bannerSetting(key, control)
+local function bannerSetting(key, text, control)
+    control.name, control.tooltip = NS.Say(text), NS.Say(text .. "Tip")
     control.getFunc = function() return NS.settings[key] end
     control.setFunc = function(v) NS.settings[key] = v NS.Banner.Refresh() end
     control.default = NS.DEFAULTS[key]
@@ -29,39 +42,23 @@ local function bannerSetting(key, control)
 end
 
 function Panel.Controls()
-    local orders = {}
-    for i, order in ipairs(Logic.ORDERS) do
-        local names = {}
-        for skill in order:gmatch("%a+") do names[#names + 1] = SHORT_NAMES[skill] end
-        orders[i] = table.concat(names, ", ")
-    end
     return {
-        { type = "dropdown", name = "Train in this order",
-          tooltip = "Carry is Carry Capacity. Each skill is trained to its maximum before the next one.",
-          choices = orders, choicesValues = Logic.ORDERS,
-          getFunc = function() return NS.settings.order end,
-          setFunc = function(v) NS.settings.order = v NS.Game.Refresh() end,
-          default = NS.DEFAULTS.order },
-        { type = "dropdown", name = "Gold to carry when leaving the bank",
-          tooltip = "Takes only what the character is missing. Gold is never put into the bank.",
-          choices = { "Every lesson left", "One lesson", "Do not carry gold" },
+        orderSetting(1, "setFirst"),
+        orderSetting(2, "setSecond"),
+        { type = "dropdown", name = NS.Say("setGold"), tooltip = NS.Say("setGoldTip"),
+          choices = { NS.Say("setGoldAll"), NS.Say("setGoldOne"), NS.Say("setGoldNone") },
           choicesValues = { "all", "one", "none" },
           getFunc = function() return NS.settings.bankGold end,
           setFunc = function(v) NS.settings.bankGold = v end,
           default = NS.DEFAULTS.bankGold },
-        { type = "checkbox", name = "Alert at login",
-          tooltip = "When you log in, shows in the middle of the screen which characters have a riding lesson ready. The banner is not affected.",
+        { type = "checkbox", name = NS.Say("setAlert"), tooltip = NS.Say("setAlertTip"),
           getFunc = function() return NS.settings.loginAlert end,
           setFunc = function(v) NS.settings.loginAlert = v end,
           default = NS.DEFAULTS.loginAlert },
-        bannerSetting("banner", { type = "checkbox", name = "Show the banner",
-          tooltip = "The line that stays on screen until the character has trained." }),
-        bannerSetting("bannerHideInCombat", { type = "checkbox", name = "Hide the banner in combat",
-          tooltip = "The banner comes back when the fight is over." }),
-        bannerSetting("bannerX", { type = "slider", name = "Banner, left to right (%)", min = 0, max = 100, step = 1,
-          tooltip = "0 is the left edge of the screen, 50 the middle, 100 the right edge. The banner shows while these settings are open." }),
-        bannerSetting("bannerY", { type = "slider", name = "Banner, top to bottom (%)", min = 0, max = 100, step = 1,
-          tooltip = "0 is the top of the screen, above the compass, 100 the bottom. The banner shows while these settings are open." }),
+        bannerSetting("banner", "setBanner", { type = "checkbox" }),
+        bannerSetting("bannerHideInCombat", "setCombat", { type = "checkbox" }),
+        bannerSetting("bannerX", "setX", { type = "slider", min = 0, max = 100, step = 1 }),
+        bannerSetting("bannerY", "setY", { type = "slider", min = 0, max = 100, step = 1 }),
     }
 end
 

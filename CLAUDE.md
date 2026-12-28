@@ -29,7 +29,8 @@ point to a commit that is on GitHub.
 ## Behaviour (user, 2026-12-21)
 - Training at the stablemaster is automatic, no button.
 - A banner at the top of the screen, shown until the character has trained.
-- Skill order is a setting, one for all characters; default Carry Capacity, Speed, Stamina (the user
+- Skill order is a setting, one for all characters (two dropdowns since the French version, mine: a list of whole
+  orders does not fit in the 20 characters a dropdown shows); default Carry Capacity, Speed, Stamina (the user
   trains Carry Capacity first).
 - Leaving the bank, the character carries enough gold for: every lesson left (default) | one lesson |
   "do not carry gold". A setting.
@@ -44,6 +45,9 @@ Choices that are mine, not the user's: the stable window closes after training; 
 combat by default; "do not carry gold" means the addon moves none, it never deposits.
 
 ## Code
+Texts are in `Localization/en.lua` (`NS.Text`, read with `NS.Say(key, ...)`); a translation replaces them when the client is in
+its language. Each file is listed in the manifest, because the core's build, tests and API check do not know
+`$(language)`. `tests/check_localization.py` (part of `tests/run.py`) finds missing texts and dropdown choices that are too long.
 Of the core only `core/Core.lua` (chat, log, gold format) and the tools are used: its Settings, Panel
 and Commands are built around crafting. `Logic.lua` is pure; `Characters.lua` saves and lists riding
 data; `Game.lua` holds the banner text, stablemaster and bank; `Panel.lua` defines the settings for LibAddonMenu, and `Gamepad.lua` shows the same
@@ -84,8 +88,10 @@ LibDebugLogger is not declared in the manifest or the page (the user asked, 2026
 at the first chat line, after every addon has loaded, so the log still works when it is installed.
 
 ## After 1.0 (the user's ideas, 2026-12-23, nothing decided)
-- Translations: started 2026-12-28 with `docs/translation-terms.md`, the words that must match the game in its seven
-  languages. Nothing translated yet. The game's strings per language: `C:/src/esoui/esoui/lang/`.
+- Translations: French first (user, 2026-12-28), written that day, not seen in game yet. Next: the other five, with
+  `docs/translation-terms.md`, the words that must match the game. The game's strings per language: `C:/src/esoui/esoui/lang/`.
+  French, Spanish, Russian and Chinese: the game's word for "lesson" is still to be read in the Crown Store; French says
+  "entraînement" for now.
 - GitHub issues 1 (one week of lessons) and 2 (finish date in `/ridetrain`): not now (user, 2026-12-28).
 - Console upload, later (user, 2026-12-28). Gamepad mode on PC is done.
 - The consumable lessons that raise a riding skill. `UseItem` is a protected function.

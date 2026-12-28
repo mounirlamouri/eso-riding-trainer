@@ -3,7 +3,7 @@
 local NS = RidingTrainer
 NS.Game = {}
 local Game = NS.Game
-local Core, Logic, Characters, Banner = NS.Core, NS.Logic, NS.Characters, NS.Banner
+local Core, Logic, Characters, Banner, Say = NS.Core, NS.Logic, NS.Characters, NS.Banner, NS.Say
 
 local GOLD, SHORT = "|cE6C65C", "|cE08A5A"
 local REFRESH_MS = 5000
@@ -22,7 +22,10 @@ local training   -- { type, from, to } while a lesson we asked for is under way
 local withdrawal -- gold asked from the bank, until it arrives
 local active     -- the character is in the world, so its riding stats are real
 
-local function skillName(skill) return GetString("SI_RIDINGTRAINTYPE", TYPES[skill]) end
+-- The game's own names, in its language.
+function Game.SkillName(skill) return GetString("SI_RIDINGTRAINTYPE", TYPES[skill]) end
+
+local function gold(amount) return Say("gold", ZO_CommaDelimitNumber(amount)) end
 
 local function carried() return GetCurrencyAmount(CURT_MONEY, CURRENCY_LOCATION_CHARACTER) end
 
@@ -42,19 +45,18 @@ local function lessonText()
     if not skill then return nil end
     local cost = GetTrainingCost()
     if carried() < cost then
-        return string.format("bring %s%s|r (you have %s)", SHORT,
-            Core.FormatGold(cost), Core.FormatGold(carried()))
+        return Say("bring", SHORT .. gold(cost) .. "|r", gold(carried()))
     end
     local s = Characters.Stats()[skill]
-    return string.format("%s %s%d to %d|r", skillName(skill), GOLD, s.cur,
-        math.min(s.max, s.cur + GetNumUpgradesPerStablemasterTraining()))
+    local to = math.min(s.max, s.cur + GetNumUpgradesPerStablemasterTraining())
+    return string.format("%s %s%s|r", Game.SkillName(skill), GOLD, Say("fromTo", s.cur, to))
 end
 
 function Game.Refresh()
     if not active then return end
     Characters.SaveCurrent()
     local text = lessonText()
-    Banner.Set(text and "Riding lesson ready: " .. text)
+    Banner.Set(text and Say("banner", text))
 end
 
 -- Login alert ---------------------------------------------------------------------------------
@@ -113,9 +115,8 @@ local function finishTraining(lesson)
     if training ~= lesson then return end
     training = nil
     local left = lessonsLeft()
-    Core.Print("%s %d to %d for %s. %s", GetString("SI_RIDINGTRAINTYPE", lesson.type), lesson.from,
-        lesson.to, Core.FormatGold(GetTrainingCost()),
-        left == 0 and "This character is fully trained." or string.format("%d lesson%s left.", left, left == 1 and "" or "s"))
+    Core.Print(Say("trained", GetString("SI_RIDINGTRAINTYPE", lesson.type), Say("fromTo", lesson.from, lesson.to),
+        gold(GetTrainingCost()), left == 0 and Say("fullyTrained") or Say("lessonsLeft", left)))
     if GetInteractionType() == INTERACTION_STABLE then SCENE_MANAGER:ShowBaseScene() end
     Game.Refresh()
 end
@@ -147,7 +148,7 @@ local function onLeavingBank()
     local wanted = Logic.GoldWanted(NS.settings.bankGold, lessonsLeft(), GetTrainingCost())
     local inBank = GetCurrencyAmount(CURT_MONEY, CURRENCY_LOCATION_BANK)
     if inBank == 0 and wanted > carried() then
-        Core.Print("No gold in the bank for riding lessons: %s missing.", Core.FormatGold(wanted - carried()))
+        Core.Print(Say("bankEmpty", gold(wanted - carried())))
         return
     end
     local available = math.min(inBank,
@@ -160,14 +161,14 @@ local function onLeavingBank()
     zo_callLater(function()
         if withdrawal ~= request then return end
         withdrawal = nil
-        Core.Print("The bank closed before giving %s for riding lessons.", Core.FormatGold(amount))
+        Core.Print(Say("bankClosed", gold(amount)))
     end, BANK_MS)
 end
 
 local function onMoney(_, new, old)
     if withdrawal and new - old == withdrawal.amount then
-        Core.Print("Took %s from the bank for riding lessons.%s", Core.FormatGold(withdrawal.amount),
-            withdrawal.short > 0 and string.format(" The rest will need %s more.", Core.FormatGold(withdrawal.short)) or "")
+        Core.Print(Say("bankTook", gold(withdrawal.amount))
+            .. (withdrawal.short > 0 and " " .. Say("bankShort", gold(withdrawal.short)) or ""))
         withdrawal = nil
     end
     Game.Refresh()
@@ -188,20 +189,19 @@ function Game.PrintCharacters()
     local trained, cost = 0, GetTrainingCost()
     for _, c in ipairs(Characters.List()) do
         if not c.stats then
-            Core.Print("%s: not known yet, log in once.", c.name)
+            Core.Print(Say("unknown", c.name))
         elseif c.lessons == 0 then
             trained = trained + 1
         else
             local parts = {}
             for skill in NS.settings.order:gmatch("%a+") do
-                parts[#parts + 1] = string.format("%s %d", skillName(skill), c.stats[skill].cur)
+                parts[#parts + 1] = string.format("%s %d", Game.SkillName(skill), c.stats[skill].cur)
             end
-            Core.Print("%s: %s. %d lesson%s left (%s), %s.", c.name, table.concat(parts, ", "), c.lessons,
-                c.lessons == 1 and "" or "s", Core.FormatGold(c.lessons * cost),
-                c.ready and GOLD .. "ready now|r" or "trained today")
+            Core.Print(Say("character", c.name, table.concat(parts, ", "), Say("lessonsLeft", c.lessons),
+                gold(c.lessons * cost), c.ready and GOLD .. Say("readyNow") .. "|r" or Say("trainedToday")))
         end
     end
-    Core.Print("%d character%s fully trained.", trained, trained == 1 and "" or "s")
+    Core.Print(Say("charactersDone", trained))
 end
 
 function Game.Init()

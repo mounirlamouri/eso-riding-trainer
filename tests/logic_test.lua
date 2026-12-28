@@ -22,7 +22,14 @@ eq(L.GoldWanted("none", 6, 250), 0, "no gold")
 eq(L.Withdrawal(1500, 200, 99999), 1300, "only what is missing")
 eq(L.Withdrawal(1500, 2000, 99999), 0, "never deposits")
 eq(L.Withdrawal(1500, 0, 400), 400, "a poor bank gives what it has")
-eq(#L.ORDERS, 6, "all orders offered")
+
+-- The skill order: a skill put in a place swaps with the one that was there.
+eq(L.At("carry-speed-stamina", 1) .. L.At("carry-speed-stamina", 2), "carryspeed", "skills by place")
+eq(L.Place("carry-speed-stamina", 1, "stamina"), "stamina-speed-carry", "last to first")
+eq(L.Place("carry-speed-stamina", 1, "speed"), "speed-carry-stamina", "second to first")
+eq(L.Place("carry-speed-stamina", 2, "stamina"), "carry-stamina-speed", "last to second")
+eq(L.Place("carry-speed-stamina", 2, "carry"), "speed-carry-stamina", "first to second")
+eq(L.Place("carry-speed-stamina", 2, "speed"), "carry-speed-stamina", "no change")
 
 local function alert(lesson, ...) return table.concat({ L.Alert(lesson, { ... }) }, " / ") end
 eq(alert(nil), "", "nothing ready: no alert")

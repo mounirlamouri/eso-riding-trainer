@@ -8,7 +8,6 @@ local Banner = NS.Banner
 
 local HEIGHT, ICON, PADDING = 28, 24, 10
 local EDGE = 6 -- kept free above and below
-local PREVIEW = "Riding lesson ready (preview)"
 local window, label, fragment
 local previewScene, normalTier -- while the settings are open
 
@@ -50,7 +49,7 @@ end
 
 -- Applies the text, the settings and the combat state.
 function Banner.Refresh()
-    local text = Banner.text or (previewScene and PREVIEW)
+    local text = Banner.text or (previewScene and NS.Say("preview"))
     if text then
         label:SetText(text)
         window:SetWidth(PADDING + ICON + 6 + label:GetTextWidth() + PADDING)

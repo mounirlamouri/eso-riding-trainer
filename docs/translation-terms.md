@@ -15,8 +15,7 @@ The addon asks the game for these with `GetString`, so they always match.
 | Carry Capacity<br>`SI_RIDINGTRAINTYPE2` | Carry Capacity | Tragekapazität | Capacité de port | Capacidad de carga | Грузоподъемность | 運搬能力 | 载重 |
 | Stamina<br>`SI_RIDINGTRAINTYPE3` | Stamina | Ausdauer | Vigueur | Aguante | Запас сил | スタミナ | 耐力 |
 
-Already done for the banner, chat and alert. The "Train in this order" setting does not do it yet: it has its
-own short names (Carry, Speed, Stamina). The buttons of the gamepad settings (Select, Back) also come from the game.
+Done everywhere, including the skill order settings. The buttons of the gamepad settings (Select, Back) also come from the game.
 
 ## 2. Copy exactly
 
@@ -77,7 +76,8 @@ The addon says "lesson" everywhere, but the game's English interface never does.
 - Address the player as the game does: "Ihr/Euch" with capitals (German), "vous" (French), "tú" (Spanish), "вы" (Russian), "你" (Chinese).
 - Thousands: 30,000 in English, Japanese and Chinese; 30.000 in German; 30 000 with a no-break space in French,
   Spanish and Russian (`SI_DIGIT_GROUP_SEPARATOR`).
-- Gold: the "g" of "500g" is English only. See "An amount of gold" in section 2.
+- Gold: the "g" of "500g" is English only (`gold` in `Localization/`). See "An amount of gold" in section 2. `<<F:1>>` puts the
+  thousands separator of the language.
 - Plurals: use the game's `<<1[one/many]>>` (three forms in Russian), not an added "s".
 
 ## 7. Not translated

@@ -1,4 +1,4 @@
--- What to train and how much gold it takes. Pure Lua: no game calls.
+-- What to train and how much gold it takes. No game calls but the texts (NS.Say).
 --
 -- stats = { speed = { cur, max }, stamina = { cur, max }, carry = { cur, max } }
 
@@ -8,12 +8,22 @@ local Logic = NS.Logic
 
 Logic.SKILLS = { "carry", "speed", "stamina" }
 
--- The skill orders offered in the settings.
-Logic.ORDERS = {
-    "carry-speed-stamina", "carry-stamina-speed",
-    "speed-carry-stamina", "speed-stamina-carry",
-    "stamina-carry-speed", "stamina-speed-carry",
-}
+-- An order is saved as "carry-speed-stamina". The skill at a position of it.
+local function split(order)
+    local skills = {}
+    for skill in order:gmatch("%a+") do skills[#skills + 1] = skill end
+    return skills
+end
+function Logic.At(order, position) return split(order)[position] end
+
+-- The order with the skill moved to the position; the one that was there takes its place.
+function Logic.Place(order, position, skill)
+    local skills = split(order)
+    for i, other in ipairs(skills) do
+        if other == skill then skills[i], skills[position] = skills[position], skill break end
+    end
+    return table.concat(skills, "-")
+end
 
 -- The first skill of the order that is not at its cap; nil when all are.
 function Logic.Next(stats, order)
@@ -52,19 +62,18 @@ local ALERT_NAMES = 3
 local function joinNames(names)
     local parts = {}
     for i = 1, math.min(#names, ALERT_NAMES) do parts[i] = names[i] end
-    if #names > ALERT_NAMES then parts[#parts + 1] = string.format("%d more", #names - ALERT_NAMES) end
+    if #names > ALERT_NAMES then parts[#parts + 1] = NS.Say("more", #names - ALERT_NAMES) end
     if #parts == 1 then return parts[1] end
-    return table.concat(parts, ", ", 1, #parts - 1) .. " and " .. parts[#parts]
+    return NS.Say("listEnd", table.concat(parts, ", ", 1, #parts - 1), parts[#parts])
 end
 
 -- The login alert's large and small lines; nil when no lesson is ready. lesson: what this character
 -- can train, or nil; others: names of the other characters with a lesson ready.
 function Logic.Alert(lesson, others)
     if lesson then
-        return "Riding lesson ready for this character",
-            #others == 0 and lesson or "Also ready: " .. joinNames(others)
+        return NS.Say("alertThis"), #others == 0 and lesson or NS.Say("alertAlso", joinNames(others))
     end
     if #others == 0 then return nil end
-    if #others == 1 then return "Riding lesson ready on another character", others[1] end
-    return string.format("Riding lessons ready on %d other characters", #others), joinNames(others)
+    if #others == 1 then return NS.Say("alertOther"), others[1] end
+    return NS.Say("alertOthers", #others), joinNames(others)
 end
