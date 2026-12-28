@@ -1,6 +1,7 @@
 -- The same settings in gamepad mode: Options > Riding Trainer. LibAddonMenu draws its panel in the
 -- keyboard menu only, so this adds an entry to the gamepad Options menu, opening a dialog with the
--- dropdowns and checkboxes of Panel.Controls().
+-- dropdowns, checkboxes and sliders of Panel.Controls(). Such a dialog has no slider: a slider becomes a
+-- dropdown in steps of 10.
 
 local NS = RidingTrainer
 NS.Gamepad = {}
@@ -8,10 +9,24 @@ local Gamepad = NS.Gamepad
 
 local DIALOG = NS.name .. "Settings"
 local IGNORE_CALLBACK = true
+local SLIDER_STEP = 10
 
-local function releaseDropdown(dialog)
-    local control = dialog.entryList:GetTargetControl()
+local function onClosing(dialog)
+    NS.Banner.SetPreview(false)
+    local control = dialog.entryList and dialog.entryList:GetTargetControl() -- no list if it could not open
     if control and control.dropdown then control.dropdown:Deactivate() end
+end
+
+-- The values and their names; for a slider, its steps and the current value.
+local function choicesOf(setting)
+    if setting.choices then return setting.choicesValues, setting.choices end
+    local values, names, current = {}, {}, setting.getFunc()
+    for v = setting.min, setting.max, SLIDER_STEP do
+        if current > v - SLIDER_STEP and current < v then values[#values + 1] = current end
+        values[#values + 1] = v
+    end
+    for i, v in ipairs(values) do names[i] = tostring(v) end
+    return values, names
 end
 
 local function setupDropdown(dropdown, setting, selected, dialog)
@@ -21,8 +36,9 @@ local function setupDropdown(dropdown, setting, selected, dialog)
     dropdown:SetSortsItems(false)
     dropdown:ClearItems()
     local current
-    for i, value in ipairs(setting.choicesValues) do
-        dropdown:AddItem(dropdown:CreateItemEntry(setting.choices[i], function() setting.setFunc(value) end))
+    local values, names = choicesOf(setting)
+    for i, value in ipairs(values) do
+        dropdown:AddItem(dropdown:CreateItemEntry(names[i], function() setting.setFunc(value) end))
         if value == setting.getFunc() then current = i end
     end
     dropdown:UpdateItems()
@@ -44,6 +60,8 @@ function rowOf.dropdown(setting)
         },
     }
 end
+
+rowOf.slider = rowOf.dropdown
 
 function rowOf.checkbox(setting)
     return {
@@ -75,7 +93,10 @@ function Gamepad.Init()
         blockDialogReleaseOnPress = true, -- choosing a value keeps the dialog open
         gamepadInfo = { dialogType = GAMEPAD_DIALOGS.PARAMETRIC },
         title = { text = NS.title },
-        setup = function(dialog) dialog:setupFunc() end,
+        setup = function(dialog)
+            dialog:setupFunc()
+            NS.Banner.SetPreview(true)
+        end,
         parametricList = rows,
         parametricListOnSelectionChangedCallback = function(dialog, _, data)
             if data and data.tooltip then
@@ -94,8 +115,8 @@ function Gamepad.Init()
             { keybind = "DIALOG_NEGATIVE", text = SI_GAMEPAD_BACK_OPTION,
               callback = function() ZO_Dialogs_ReleaseDialogOnButtonPress(DIALOG) end },
         },
-        onHidingCallback = releaseDropdown,
-        noChoiceCallback = releaseDropdown,
+        onHidingCallback = onClosing,
+        noChoiceCallback = onClosing,
     })
 
     local entry = ZO_GamepadEntryData:New(NS.title, "EsoUI/Art/Mounts/Gamepad/gp_ridingSkill_speed.dds")

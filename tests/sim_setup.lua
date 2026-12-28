@@ -2,7 +2,8 @@
 RIDE = { carry = 60, speed = 60, stamina = 44, wait = 0, gold = 100, bank = 5000, id = "1", step = 3, scene = nil }
 
 for i, name in ipairs({ "EVENT_MOUNT_INFO_UPDATED", "EVENT_MONEY_UPDATE", "EVENT_RIDING_SKILL_IMPROVEMENT",
-    "EVENT_CHATTER_BEGIN", "EVENT_STABLE_INTERACT_START", "EVENT_STABLE_INTERACT_END" }) do _G[name] = 9000 + i end
+    "EVENT_CHATTER_BEGIN", "EVENT_STABLE_INTERACT_START", "EVENT_STABLE_INTERACT_END",
+    "EVENT_PLAYER_COMBAT_STATE", "EVENT_ALL_GUI_SCREENS_RESIZED" }) do _G[name] = 9000 + i end
 RIDING_TRAIN_SPEED, RIDING_TRAIN_CARRYING_CAPACITY, RIDING_TRAIN_STAMINA = 1, 2, 3
 RIDING_TRAIN_SOURCE_STABLES, RIDING_TRAIN_SOURCE_ITEM = 1, 2
 CURT_MONEY, CURRENCY_LOCATION_CHARACTER, CURRENCY_LOCATION_BANK = 1, 0, 1
@@ -34,9 +35,40 @@ ZO_SavedVars.NewAccountWide = function(_, name, _, _, defaults)
 end
 function EVENT_MANAGER:RegisterForUpdate(_, _, fn) RIDE.tick = fn end
 
--- Banner: hidden or shown with its fragment.
-RIDE.hidden = nil
-ZO_HUDFadeSceneFragment = { New = function() return { SetHiddenForReason = function(_, _, hidden) RIDE.hidden = hidden end } end }
+-- Banner: hidden or shown with its fragment, for any of the reasons given.
+RIDE.hidden, RIDE.window = nil, nil
+ZO_HUDFadeSceneFragment = { New = function()
+    local reasons = {}
+    return { SetHiddenForReason = function(_, reason, hidden)
+        assert(type(hidden) == "boolean", "hidden for " .. reason .. " is not a boolean")
+        reasons[reason] = hidden or nil
+        RIDE.hidden = next(reasons) ~= nil
+    end }
+end }
+DT_MEDIUM, DT_HIGH = 1, 2
+rawset(GuiRoot, "GetWidth", function() return 1920 end)
+rawset(GuiRoot, "GetHeight", function() return 1080 end)
+local makeWindow = WINDOW_MANAGER.CreateTopLevelWindow
+WINDOW_MANAGER.CreateTopLevelWindow = function(...)
+    local w = makeWindow(...)
+    rawset(w, "SetWidth", function(self, width) rawset(self, "width", width) end)
+    rawset(w, "GetWidth", function(self) return rawget(self, "width") end)
+    rawset(w, "SetAnchor", function(self, _, _, _, x, y) rawset(self, "x", x) rawset(self, "y", y) end)
+    rawset(w, "tier", DT_MEDIUM)
+    rawset(w, "GetDrawTier", function(self) return rawget(self, "tier") end)
+    rawset(w, "SetDrawTier", function(self, tier) rawset(self, "tier", tier) end)
+    RIDE.window = w
+    return w
+end
+function IsUnitInCombat() return RIDE.combat == true end
+function RIDE.Fight(on) RIDE.combat = on FAKE.Fire(EVENT_PLAYER_COMBAT_STATE, on) end
+-- The settings' scene, which the banner's preview joins for a while.
+RIDE.previews = 0
+RIDE.menu = {
+    AddTemporaryFragment = function(_, fragment) assert(fragment) RIDE.previews = RIDE.previews + 1 end,
+    RemoveTemporaryFragment = function(_, fragment) assert(fragment) RIDE.previews = RIDE.previews - 1 end,
+}
+SCENE_MANAGER.GetCurrentScene = function() return RIDE.menu end
 HUD_SCENE = { AddFragment = function() end }
 HUD_UI_SCENE = HUD_SCENE
 local makeControl = WINDOW_MANAGER.CreateControl

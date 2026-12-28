@@ -81,6 +81,7 @@ local function onActivated()
     if not active then zo_callLater(showAlert, ALERT_MS) end
     active = true
     Game.Refresh()
+    Banner.Refresh() -- the combat state may have changed on the way
 end
 
 -- Stablemaster ------------------------------------------------------------------------------
@@ -207,6 +208,8 @@ function Game.Init()
     Banner.Init()
     local function on(event, fn) EVENT_MANAGER:RegisterForEvent(NS.name, event, fn) end
     on(EVENT_PLAYER_ACTIVATED, onActivated)
+    on(EVENT_PLAYER_COMBAT_STATE, Banner.Refresh)
+    on(EVENT_ALL_GUI_SCREENS_RESIZED, Banner.Refresh)
     on(EVENT_MOUNT_INFO_UPDATED, Game.Refresh)
     on(EVENT_MONEY_UPDATE, onMoney)
     on(EVENT_RIDING_SKILL_IMPROVEMENT, onImprovement)

@@ -37,8 +37,11 @@ point to a commit that is on GitHub.
   with a setting to turn it off. Texts in `Logic.Alert`: this character ("Also ready: ..." for the others) | one
   other | N others, three names then "and N more". Silent when no lesson is ready. Mine: 3 s after the loading
   screen, shown 6 s, also after a /reloadui, logged as "Login alert: ...".
+- Banner options (agreed 2026-12-28): turn off, hide in combat (off by default), move. The place is two percentages
+  of the free space: sliders in LibAddonMenu, dropdowns in steps of 10 in the gamepad dialog, which has no slider
+  row. While the settings are open the banner joins their scene as a preview.
 Choices that are mine, not the user's: the stable window closes after training; the banner stays in
-combat; "do not carry gold" means the addon moves none, it never deposits.
+combat by default; "do not carry gold" means the addon moves none, it never deposits.
 
 ## Code
 Of the core only `core/Core.lua` (chat, log, gold format) and the tools are used: its Settings, Panel
@@ -68,7 +71,7 @@ now shorter (LibAddonMenu fixes a dropdown at a third of the panel); they fit in
 times; new order saved, no errors in the log. Not released yet: after 1.0.0.
 A bank short of gold or empty: counted as tested (user, 2026-12-28). Login alert seen in the log
 the same day: "another character / Egg-Had-a-Dent", then on that character "this character / Stamina 59 to 60".
-Still to see in game: the alert with several characters, and turned off.
+Still to see in game: the alert with several characters, and turned off; the banner options in both modes.
 
 ## Release
 1.0.0 checked in game and uploaded to ESOUI 2026-12-23 (Character Advancement, id 5285), approved the same day:

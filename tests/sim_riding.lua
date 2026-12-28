@@ -102,7 +102,7 @@ eq(RIDE.categories[1].text, "Riding Trainer", "entry name") eq(RIDE.categories[1
 NS.settings.order, NS.settings.bankGold = "speed-carry-stamina", "all"
 RIDE.categories[1].callback()
 local dialog = RIDE.dialog
-eq(#dialog.rows, 3, "every setting")
+eq(#dialog.rows, 7, "every setting")
 local order, gold = dialog.rows[1].control.dropdown, dialog.rows[2].control.dropdown
 eq(#order.items, 6, "six orders") eq(order.shown, "Speed, Carry, Stamina", "current order shown")
 eq(gold.shown, "Every lesson left", "current gold shown")
@@ -121,6 +121,50 @@ dialog:Select(3) eq(box.checkBox.checked, false, "still off")
 dialog:Press("DIALOG_PRIMARY") eq(NS.settings.loginAlert, true, "alert on again")
 dialog:Select(2)
 dialog:Press("DIALOG_NEGATIVE") eq(RIDE.dialog, nil, "back closes") eq(gold.active, false, "dropdown closed too")
+
+-- Banner options, with a lesson due (Stamina).
+local function near1(actual, expected, msg) near(actual, expected, 0.01, msg) end
+RIDE.carry, RIDE.speed, RIDE.stamina, RIDE.wait, RIDE.gold = 60, 60, 44, 0, 1000
+RIDE.tick()
+local w, controls = RIDE.window, {}
+for _, control in ipairs(FAKE.lam.controls) do controls[control.name] = control end
+local show, combat = controls["Show the banner"], controls["Hide the banner in combat"]
+local across, down = controls["Banner, left to right (%)"], controls["Banner, top to bottom (%)"]
+eq(RIDE.hidden, false, "shown") near1(w.x, 0, "centred by default") near1(w.y, 6, "at the top by default")
+RIDE.Fight(true) eq(RIDE.hidden, false, "stays in combat by default")
+combat.setFunc(true) eq(RIDE.hidden, true, "hidden in combat")
+RIDE.Fight(false) eq(RIDE.hidden, false, "back after the fight")
+RIDE.Fight(true) RIDE.tick() eq(RIDE.hidden, true, "the timer does not bring it back")
+RIDE.Fight(false) combat.setFunc(false)
+across.setFunc(0) near1(w.x - w.width / 2, -960, "left edge")
+across.setFunc(100) near1(w.x + w.width / 2, 960, "right edge")
+down.setFunc(100) near1(w.y + 28, 1080 - 6, "bottom edge")
+across.setFunc(across.default) down.setFunc(down.default) near1(w.x, 0, "default place") near1(w.y, 6, "default place")
+show.setFunc(false) eq(RIDE.hidden, true, "turned off") eq(across.disabled(), true, "place greyed out")
+RIDE.tick() eq(RIDE.hidden, true, "stays off")
+show.setFunc(true) eq(RIDE.hidden, false, "on again") eq(show.disabled, nil, "can always be turned on")
+
+-- The preview: over the settings, even without a lesson and in combat; gone when they close.
+RIDE.wait = 1000 RIDE.tick() eq(RIDE.hidden, true, "no lesson due")
+combat.setFunc(true) RIDE.Fight(true)
+CALLBACK_MANAGER:FireCallbacks("LAM-PanelOpened", { "another addon's panel" })
+eq(RIDE.previews, 0, "another addon's settings")
+CALLBACK_MANAGER:FireCallbacks("LAM-PanelOpened", FAKE.lam.panel)
+eq(RIDE.previews, 1, "in the settings' scene") eq(RIDE.hidden, false, "previewed") eq(w.tier, DT_HIGH, "above the settings")
+show.setFunc(false) eq(RIDE.hidden, true, "turned off in the settings") show.setFunc(true)
+CALLBACK_MANAGER:FireCallbacks("LAM-PanelClosed", FAKE.lam.panel)
+eq(RIDE.previews, 0, "left") eq(RIDE.hidden, true, "no preview left") eq(w.tier, DT_MEDIUM, "back to its place")
+RIDE.Fight(false) combat.setFunc(false)
+RIDE.categories[1].callback()
+dialog = RIDE.dialog
+eq(RIDE.previews, 1, "gamepad preview") eq(RIDE.hidden, false, "gamepad preview shown")
+local place = dialog.rows[7].control.dropdown
+dialog:Select(7) eq(#place.items, 11, "steps of 10") eq(place.shown, "0", "at the top")
+place:SelectItemByIndex(3) eq(NS.settings.bannerY, 20, "moved with a controller") near1(w.y, 6 + 0.2 * 1040, "moved at once")
+down.setFunc(37) dialog:Select(7) eq(#place.items, 12, "a value set with the slider") eq(place.shown, "37", "is shown and kept")
+eq(place.items[4].name .. place.items[5].name .. place.items[6].name, "303740", "in order")
+dialog:Press("DIALOG_NEGATIVE") eq(RIDE.previews, 0, "gamepad preview left") eq(RIDE.hidden, true, "gamepad preview gone")
+down.setFunc(0)
 
 -- The alert at login. Characters: Runner (1), Fresh (2, CraftStore: ready), Done (3), Unknown (4).
 local function save(id, stamina, readyAt)
