@@ -84,7 +84,9 @@ LibDebugLogger is not declared in the manifest or the page (the user asked, 2026
 at the first chat line, after every addon has loaded, so the log still works when it is installed.
 
 ## After 1.0 (the user's ideas, 2026-12-23, nothing decided)
-- Translations.
+- Translations: started 2026-12-28 with `docs/translation-terms.md`, the words that must match the game in its seven
+  languages. Nothing translated yet. The game's strings per language: `C:/src/esoui/esoui/lang/`.
+- GitHub issues 1 (one week of lessons) and 2 (finish date in `/ridetrain`): not now (user, 2026-12-28).
 - Console upload, later (user, 2026-12-28). Gamepad mode on PC is done.
 - The consumable lessons that raise a riding skill. `UseItem` is a protected function.
 - Perhaps drop CraftStore: it is optional already, used only for characters not yet played with the addon.
