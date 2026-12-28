@@ -12,6 +12,7 @@ T.alertThis = "Leçon d'équitation prête pour ce personnage"
 T.alertAlso = "Prête aussi pour : <<1>>"
 T.alertOther = "Leçon d'équitation prête pour un autre personnage"
 T.alertOthers = "Leçons d'équitation prêtes pour <<1>> autres personnages"
+T.comma = ", "
 T.listEnd = "<<1>> et <<2>>"
 T.more = "<<1>> <<1[autre/autres]>>"
 

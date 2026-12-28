@@ -64,7 +64,7 @@ local function joinNames(names)
     for i = 1, math.min(#names, ALERT_NAMES) do parts[i] = names[i] end
     if #names > ALERT_NAMES then parts[#parts + 1] = NS.Say("more", #names - ALERT_NAMES) end
     if #parts == 1 then return parts[1] end
-    return NS.Say("listEnd", table.concat(parts, ", ", 1, #parts - 1), parts[#parts])
+    return NS.Say("listEnd", table.concat(parts, NS.Text.comma, 1, #parts - 1), parts[#parts])
 end
 
 -- The login alert's large and small lines; nil when no lesson is ready. lesson: what this character

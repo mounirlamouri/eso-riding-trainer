@@ -14,6 +14,7 @@ Localization/en.lua
 Localization/fr.lua
 Localization/es.lua
 Localization/ru.lua
+Localization/zh.lua
 core/Core.lua
 Logic.lua
 Characters.lua

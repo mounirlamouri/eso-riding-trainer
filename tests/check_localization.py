@@ -6,12 +6,18 @@ import glob
 import io
 import os
 import re
+import unicodedata
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-TEXT = re.compile(r'^\s*(?:T\.)?([a-zA-Z]+) = "((?:[^"\\]|\\.)*)",?$', re.M)
+TEXT = re.compile(r'^\s*(?:T\.)?([a-zA-Z]+) = "((?:[^"\\]|\\.)*)",?(?: --.*)?$', re.M)
 VALUE = re.compile(r"<<(?:\w:)?(\d)>>")
 CHOICES = ("setGoldAll", "setGoldOne", "setGoldNone")
 MAX_CHOICE = 21  # what LibAddonMenu's dropdown shows; "Carry, Speed, Stamina" was seen to fit
+
+
+def width(text):
+    """Chinese and Japanese characters take the place of two."""
+    return sum(2 if unicodedata.east_asian_width(c) in "WF" else 1 for c in text)
 
 
 def load(path):
@@ -41,7 +47,7 @@ def check():
         for key in set(english) & set(texts):
             if set(VALUE.findall(english[key])) != set(VALUE.findall(texts[key])):
                 say(key + " does not show the same values")
-            if key in CHOICES and len(texts[key]) > MAX_CHOICE:
+            if key in CHOICES and width(texts[key]) > MAX_CHOICE:
                 say("%s is too long for a dropdown" % key)
         if name == "fr.lua":
             for key, text in texts.items():
@@ -50,7 +56,7 @@ def check():
     used = set()
     for path in glob.glob(os.path.join(ROOT, "*.lua")):
         source = io.open(path, encoding="utf-8").read()
-        used |= {k for k in english if '"%s"' % k in source or '"%s"' % k.replace("Tip", "") in source}
+        used |= {k for k in english if '"%s"' % k in source or "NS.Text." + k in source or '"%s"' % k.replace("Tip", "") in source}
     problems += ["en.lua: %s is not used" % key for key in sorted(set(english) - used)]
     for problem in problems:
         print(problem)

@@ -12,6 +12,7 @@ T.alertThis = "Lección de montar lista para este personaje"
 T.alertAlso = "Lista también para: <<1>>"
 T.alertOther = "Lección de montar lista para otro personaje"
 T.alertOthers = "Lecciones de montar listas para otros <<1>> personajes"
+T.comma = ", "
 T.listEnd = "<<1>> y <<2>>"
 T.more = "<<1>> más"
 

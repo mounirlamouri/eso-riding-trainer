@@ -197,7 +197,7 @@ function Game.PrintCharacters()
             for skill in NS.settings.order:gmatch("%a+") do
                 parts[#parts + 1] = string.format("%s %d", Game.SkillName(skill), c.stats[skill].cur)
             end
-            Core.Print(Say("character", c.name, table.concat(parts, ", "), Say("lessonsLeft", c.lessons),
+            Core.Print(Say("character", c.name, table.concat(parts, NS.Text.comma), Say("lessonsLeft", c.lessons),
                 gold(c.lessons * cost), c.ready and GOLD .. Say("readyNow") .. "|r" or Say("trainedToday")))
         end
     end

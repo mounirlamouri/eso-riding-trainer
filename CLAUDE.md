@@ -88,12 +88,12 @@ LibDebugLogger is not declared in the manifest or the page (the user asked, 2026
 at the first chat line, after every addon has loaded, so the log still works when it is installed.
 
 ## After 1.0 (the user's ideas, 2026-12-23, nothing decided)
-- Translations: French and Spanish tested in game (user, 2026-12-28: "all good"). Russian written that day, not seen in game
-  yet. Next: the other three, with `docs/translation-terms.md`, the words that must match the game. The game's strings per
+- Translations: French, Spanish and Russian tested in game (user, 2026-12-28: "all good"). Chinese written that day, not seen
+  in game yet. Next: German and Japanese, with `docs/translation-terms.md`, the words that must match the game. The game's strings per
   language: `C:/src/esoui/esoui/lang/`.
   French says "leçon" (user, 2026-12-28), as "leçon d'équitation" (mine); Spanish "lección" (user), as "lección
-  de montar" (mine); Russian "урок верховой езды" (a crown lesson's name). Chinese: the game's word for "lesson" is still
-  to be read in the Crown Store.
+  de montar" (mine); Russian "урок верховой езды" (a crown lesson's name). Chinese "课程" (same source), as
+  "骑术课程" (mine).
 - GitHub issues 1 (one week of lessons) and 2 (finish date in `/ridetrain`): not now (user, 2026-12-28).
 - Console upload, later (user, 2026-12-28). Gamepad mode on PC is done.
 - The consumable lessons that raise a riding skill. `UseItem` is a protected function.

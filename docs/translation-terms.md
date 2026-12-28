@@ -36,7 +36,7 @@ Inside sentences they take the grammar of the sentence ("d'or", "золота").
 
 Stablemaster, as written under the character's name in the world. Not in the interface text: taken from the addon
 Collectibles Tracker 3.6.8, which lists it under what looks like the game's own text id (`76200101-0-19`).
-French, Spanish and Russian confirmed by the user in the game, 2026-12-28.
+French, Spanish, Russian and Chinese confirmed by the user in the game, 2026-12-28.
 
 | Term | English | German | French | Spanish | Russian | Japanese | Chinese |
 |---|---|---|---|---|---|---|---|
@@ -55,7 +55,7 @@ French, Spanish and Russian confirmed by the user in the game, 2026-12-28.
 | log in with a character<br>`SI_MARKET_PRODUCT_TOOLTIP_PURCHASABLE_ON_ALT_CHARACTER_DESCRIPTION` | log in with a character | Loggt Euch mit einem Charakter ein | Connectez-vous à un personnage | inicia sesión con un personaje | войдите в игру за персонажа | キャラクターでログイン | 登录一个 |
 | another character<br>`SI_ARMORY_BUILD_EQUIPMENT_MISSING_TOOLTIP` | another character | einem anderen Charakter | un autre personnage | otro personaje | другого персонажа | 他のキャラクター | 另一个角色 |
 
-## 4. Lesson: only partly settled
+## 4. Lesson
 
 The addon says "lesson" everywhere, but the game's English interface never does.
 
@@ -67,8 +67,8 @@ The addon says "lesson" everywhere, but the game's English interface never does.
   training tab, "Entrenamiento de montar".
 - Russian: "урок верховой езды", read on a crown lesson (the user's screenshot, 2026-12-28): "Кронный урок верховой езды —
   Грузоподъемность".
-- Chinese: no such word in the interface text. The Crown Store sells "Crown Lesson: Riding
-  Speed", so the game has an official word; it has to be read in the game. Until then, say "training" as in section 3.
+- Chinese: "课程", read on a crown lesson (the user's screenshot, 2026-12-28): "王冠课程：骑乘容量". We write "骑术课程", like
+  "骑术技能" and "骑术训练" (`SI_STAT_GAMEPAD_RIDING_HEADER_TRAINING`).
 
 ## 5. Where the game does not agree with itself
 
@@ -77,6 +77,7 @@ The addon says "lesson" everywhere, but the game's English interface never does.
 - Stablemaster in the tooltips: "maestro de establo" (Spanish), "親方" (Japanese), "马厩管理员" (Chinese). Use the title in
   section 2, which players see on the character.
 - Gamepad character sheet: other names for the skills ("Tragkraft des Reittiers", "騎乗ウエイト"). Use section 1.
+- Ready: our Russian sentences say "доступен" (available), because "готово" does not fit a lesson.
 
 ## 6. Forms to follow
 

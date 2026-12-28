@@ -12,6 +12,7 @@ RidingTrainer.Text = {
     alertAlso = "Also ready: <<1>>",
     alertOther = "Riding lesson ready on another character",
     alertOthers = "Riding lessons ready on <<1>> other characters",
+    comma = ", ", -- between the names of a list
     listEnd = "<<1>> and <<2>>",
     more = "<<1>> more",
 
