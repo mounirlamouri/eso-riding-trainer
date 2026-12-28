@@ -72,7 +72,7 @@ fake client only.
 2026-12-23: Carry Capacity trained first when it is first in the order. The settings choices were cut off and are
 now shorter (LibAddonMenu fixes a dropdown at a third of the panel); they fit in game.
 2026-12-28: gamepad mode done (user): automatic training and the settings entry work, options changed several
-times; new order saved, no errors in the log. Not released yet: after 1.0.0.
+times; new order saved, no errors in the log. Part of 1.1.0.
 A bank short of gold or empty: counted as tested (user, 2026-12-28). Login alert seen in the log
 the same day: "another character / Egg-Had-a-Dent", then on that character "this character / Stamina 59 to 60".
 Banner options tested (user, same day): no errors in the log.
@@ -81,11 +81,12 @@ Not seen in the log, only on the fake client: the alert with several characters.
 ## Release
 1.0.0 checked in game and uploaded to ESOUI 2026-12-23 (Character Advancement, id 5285), approved the same day:
 https://www.esoui.com/downloads/info5285-RidingTrainer.html. `docs/esoui-description.txt` is the page text
-(already says gamepad mode works: update the live page with the next release, not before), `docs/screenshots/` the
+(written for 1.1.0: update the live page with that upload, not before), `docs/screenshots/` the
 images (banner, chat, settings), the zip comes from `py -3 core/tools/build.py --zip`. The upload steps are in
 Alchemy Trainer's CLAUDE.md, "Releasing an update on ESOUI".
 LibDebugLogger is not declared in the manifest or the page (the user asked, 2026-12-23): `core/Core.lua` looks it up
 at the first chat line, after every addon has loaded, so the log still works when it is installed.
+1.1.0 prepared 2026-12-28, not uploaded: `settings.png` still shows the old skill order list, a new one is asked of the user.
 
 ## After 1.0 (the user's ideas, 2026-12-23, nothing decided)
 - Translations: done, all six written and tested in game by the user on 2026-12-28 ("all good"). The
@@ -96,8 +97,8 @@ at the first chat line, after every addon has loaded, so the log still works whe
   "骑术课程" (mine).
 - GitHub issues 1 (one week of lessons) and 2 (finish date in `/ridetrain`): not now (user, 2026-12-28).
 - Console upload, later (user, 2026-12-28). Gamepad mode on PC is done.
-- The consumable lessons that raise a riding skill. `UseItem` is a protected function.
-- Perhaps drop CraftStore: it is optional already, used only for characters not yet played with the addon.
+- GitHub issue 3: crown lesson scrolls (the user's name for them: they are not always bought). `UseItem` is protected.
+- GitHub issue 4: perhaps drop CraftStore. It is optional already, used only for characters not yet played with the addon.
 
 ## Facts found (C:/src/esoui 12.1.7, UESP)
 - `GetRidingStats`, `GetTimeUntilCanBeTrained` and `TrainRiding` act on the logged-in character only.
