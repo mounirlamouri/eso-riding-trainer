@@ -62,7 +62,7 @@ fake client only.
 now shorter (LibAddonMenu fixes a dropdown at a third of the panel); they fit in game.
 2026-12-28: gamepad mode done (user): automatic training and the settings entry work, options changed several
 times; new order saved, no errors in the log. Not released yet: after 1.0.0.
-Still to check: a bank short of gold or empty.
+A bank short of gold or empty: counted as tested (user, 2026-12-28). Nothing left to check.
 
 ## Release
 1.0.0 checked in game and uploaded to ESOUI 2026-12-23 (Character Advancement, id 5285), approved the same day:
