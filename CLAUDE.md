@@ -33,6 +33,10 @@ point to a commit that is on GitHub.
   trains Carry Capacity first).
 - Leaving the bank, the character carries enough gold for: every lesson left (default) | one lesson |
   "do not carry gold". A setting.
+- An alert at login (user, 2026-12-28), different for the character being played and for others, handling several,
+  with a setting to turn it off. Texts in `Logic.Alert`: this character ("Also ready: ..." for the others) | one
+  other | N others, three names then "and N more". Silent when no lesson is ready. Mine: 3 s after the loading
+  screen, shown 6 s, also after a /reloadui, logged as "Login alert: ...".
 Choices that are mine, not the user's: the stable window closes after training; the banner stays in
 combat; "do not carry gold" means the addon moves none, it never deposits.
 
@@ -62,7 +66,7 @@ fake client only.
 now shorter (LibAddonMenu fixes a dropdown at a third of the panel); they fit in game.
 2026-12-28: gamepad mode done (user): automatic training and the settings entry work, options changed several
 times; new order saved, no errors in the log. Not released yet: after 1.0.0.
-A bank short of gold or empty: counted as tested (user, 2026-12-28). Nothing left to check.
+A bank short of gold or empty: counted as tested (user, 2026-12-28). Still to check: the login alert in game.
 
 ## Release
 1.0.0 checked in game and uploaded to ESOUI 2026-12-23 (Character Advancement, id 5285), approved the same day:
@@ -76,7 +80,6 @@ at the first chat line, after every addon has loaded, so the log still works whe
 ## After 1.0 (the user's ideas, 2026-12-23, nothing decided)
 - Translations.
 - Console upload, later (user, 2026-12-28). Gamepad mode on PC is done.
-- An optional on-screen alert at login.
 - The consumable lessons that raise a riding skill. `UseItem` is a protected function.
 - Perhaps drop CraftStore: it is optional already, used only for characters not yet played with the addon.
 

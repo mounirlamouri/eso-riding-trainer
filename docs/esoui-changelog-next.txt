@@ -1,4 +1,5 @@
 [b]Next version[/b]
 [list]
 [*]Settings can be changed in gamepad mode: Options > Riding Trainer.
+[*]An alert at login names the characters with a riding lesson ready. It can be turned off in the settings.
 [/list]

@@ -8,6 +8,7 @@ local Logic = NS.Logic
 NS.DEFAULTS = {
     order = "carry-speed-stamina",
     bankGold = "all",
+    loginAlert = true,
     characters = {}, -- [server][character id] = { stats, readyAt }
 }
 
@@ -35,6 +36,11 @@ function Panel.Controls()
           getFunc = function() return NS.settings.bankGold end,
           setFunc = function(v) NS.settings.bankGold = v end,
           default = NS.DEFAULTS.bankGold },
+        { type = "checkbox", name = "Alert at login",
+          tooltip = "When you log in, shows in the middle of the screen which characters have a riding lesson ready. The banner is not affected.",
+          getFunc = function() return NS.settings.loginAlert end,
+          setFunc = function(v) NS.settings.loginAlert = v end,
+          default = NS.DEFAULTS.loginAlert },
     }
 end
 

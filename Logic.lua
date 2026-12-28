@@ -45,3 +45,26 @@ end
 function Logic.Withdrawal(wanted, carried, available)
     return math.max(0, math.min(wanted - carried, available))
 end
+
+local ALERT_NAMES = 3
+
+-- "A", "A and B", "A, B and C", "A, B, C and 2 more"
+local function joinNames(names)
+    local parts = {}
+    for i = 1, math.min(#names, ALERT_NAMES) do parts[i] = names[i] end
+    if #names > ALERT_NAMES then parts[#parts + 1] = string.format("%d more", #names - ALERT_NAMES) end
+    if #parts == 1 then return parts[1] end
+    return table.concat(parts, ", ", 1, #parts - 1) .. " and " .. parts[#parts]
+end
+
+-- The login alert's large and small lines; nil when no lesson is ready. lesson: what this character
+-- can train, or nil; others: names of the other characters with a lesson ready.
+function Logic.Alert(lesson, others)
+    if lesson then
+        return "Riding lesson ready for this character",
+            #others == 0 and lesson or "Also ready: " .. joinNames(others)
+    end
+    if #others == 0 then return nil end
+    if #others == 1 then return "Riding lesson ready on another character", others[1] end
+    return string.format("Riding lessons ready on %d other characters", #others), joinNames(others)
+end

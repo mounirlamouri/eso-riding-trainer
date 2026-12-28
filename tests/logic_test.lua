@@ -23,3 +23,13 @@ eq(L.Withdrawal(1500, 200, 99999), 1300, "only what is missing")
 eq(L.Withdrawal(1500, 2000, 99999), 0, "never deposits")
 eq(L.Withdrawal(1500, 0, 400), 400, "a poor bank gives what it has")
 eq(#L.ORDERS, 6, "all orders offered")
+
+local function alert(lesson, ...) return table.concat({ L.Alert(lesson, { ... }) }, " / ") end
+eq(alert(nil), "", "nothing ready: no alert")
+eq(alert("Speed 0 to 3"), "Riding lesson ready for this character / Speed 0 to 3", "only this one")
+eq(alert("Speed 0 to 3", "A"), "Riding lesson ready for this character / Also ready: A", "this one and another")
+eq(alert("Speed 0 to 3", "A", "B"), "Riding lesson ready for this character / Also ready: A and B", "this one and two")
+eq(alert(nil, "A"), "Riding lesson ready on another character / A", "one other")
+eq(alert(nil, "A", "B"), "Riding lessons ready on 2 other characters / A and B", "two others")
+eq(alert(nil, "A", "B", "C"), "Riding lessons ready on 3 other characters / A, B and C", "three names fit")
+eq(alert(nil, "A", "B", "C", "D"), "Riding lessons ready on 4 other characters / A, B, C and 1 more", "the rest is counted")

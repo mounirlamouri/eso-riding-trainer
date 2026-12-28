@@ -9,6 +9,8 @@ local GOLD, SHORT = "|cE6C65C", "|cE08A5A"
 local REFRESH_MS = 5000
 local SETTLE_MS = 300  -- after an increase, in case the points arrive one by one
 local BANK_MS = 3000   -- the bank's answer should be here by then
+local ALERT_MS = 3000  -- after the loading screen, so the alert is not missed
+local ALERT_SHOWN_MS = 6000
 
 local TYPES = {
     carry = RIDING_TRAIN_CARRYING_CAPACITY,
@@ -34,23 +36,51 @@ local function lessonsLeft()
     return Logic.Lessons(Characters.Stats(), GetNumUpgradesPerStablemasterTraining())
 end
 
-local function bannerText()
+-- What the character can train now, or the gold it needs for it; nil when no lesson is due.
+local function lessonText()
     local skill = due()
     if not skill then return nil end
     local cost = GetTrainingCost()
     if carried() < cost then
-        return string.format("Riding lesson ready: bring %s%s|r (you have %s)", SHORT,
+        return string.format("bring %s%s|r (you have %s)", SHORT,
             Core.FormatGold(cost), Core.FormatGold(carried()))
     end
     local s = Characters.Stats()[skill]
-    return string.format("Riding lesson ready: %s %s%d to %d|r", skillName(skill), GOLD, s.cur,
+    return string.format("%s %s%d to %d|r", skillName(skill), GOLD, s.cur,
         math.min(s.max, s.cur + GetNumUpgradesPerStablemasterTraining()))
 end
 
 function Game.Refresh()
     if not active then return end
     Characters.SaveCurrent()
-    Banner.Set(bannerText())
+    local text = lessonText()
+    Banner.Set(text and "Riding lesson ready: " .. text)
+end
+
+-- Login alert ---------------------------------------------------------------------------------
+
+local function showAlert()
+    if not NS.settings.loginAlert then return end
+    Game.Refresh()
+    local others = {}
+    for _, c in ipairs(Characters.List()) do
+        if c.ready and not c.current then others[#others + 1] = c.name end
+    end
+    local large, small = Logic.Alert(lessonText(), others)
+    if not large then return end
+    Core.Log("Login alert: " .. large .. " / " .. small)
+    local params = CENTER_SCREEN_ANNOUNCE:CreateMessageParams(CSA_CATEGORY_LARGE_TEXT, SOUNDS.DISPLAY_ANNOUNCEMENT)
+    params:SetText(large, small)
+    params:SetCSAType(CENTER_SCREEN_ANNOUNCE_TYPE_DISPLAY_ANNOUNCEMENT)
+    params:SetLifespanMS(ALERT_SHOWN_MS)
+    CENTER_SCREEN_ANNOUNCE:AddMessageWithParams(params)
+end
+
+-- After every loading screen; the first one is the login (or a /reloadui).
+local function onActivated()
+    if not active then zo_callLater(showAlert, ALERT_MS) end
+    active = true
+    Game.Refresh()
 end
 
 -- Stablemaster ------------------------------------------------------------------------------
@@ -176,7 +206,7 @@ end
 function Game.Init()
     Banner.Init()
     local function on(event, fn) EVENT_MANAGER:RegisterForEvent(NS.name, event, fn) end
-    on(EVENT_PLAYER_ACTIVATED, function() active = true Game.Refresh() end)
+    on(EVENT_PLAYER_ACTIVATED, onActivated)
     on(EVENT_MOUNT_INFO_UPDATED, Game.Refresh)
     on(EVENT_MONEY_UPDATE, onMoney)
     on(EVENT_RIDING_SKILL_IMPROVEMENT, onImprovement)

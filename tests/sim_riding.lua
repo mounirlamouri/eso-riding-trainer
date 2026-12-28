@@ -102,7 +102,7 @@ eq(RIDE.categories[1].text, "Riding Trainer", "entry name") eq(RIDE.categories[1
 NS.settings.order, NS.settings.bankGold = "speed-carry-stamina", "all"
 RIDE.categories[1].callback()
 local dialog = RIDE.dialog
-eq(#dialog.rows, 2, "both settings")
+eq(#dialog.rows, 3, "every setting")
 local order, gold = dialog.rows[1].control.dropdown, dialog.rows[2].control.dropdown
 eq(#order.items, 6, "six orders") eq(order.shown, "Speed, Carry, Stamina", "current order shown")
 eq(gold.shown, "Every lesson left", "current gold shown")
@@ -114,4 +114,37 @@ dialog:Select(2) eq(order.shown, "Carry, Speed, Stamina", "kept while moving")
 check(RIDE.tooltip:find("never put into the bank", 1, true), "tooltip of the gold")
 dialog:Press("DIALOG_PRIMARY") gold:SelectItemByIndex(3) eq(NS.settings.bankGold, "none", "gold saved")
 eq(NS.settings.order, "carry-speed-stamina", "the other is untouched")
+local box = dialog.rows[3].control
+dialog:Select(3) eq(box.text, "Alert at login", "checkbox text") eq(box.checkBox.checked, true, "alert on by default")
+dialog:Press("DIALOG_PRIMARY") eq(NS.settings.loginAlert, false, "alert off")
+dialog:Select(3) eq(box.checkBox.checked, false, "still off")
+dialog:Press("DIALOG_PRIMARY") eq(NS.settings.loginAlert, true, "alert on again")
+dialog:Select(2)
 dialog:Press("DIALOG_NEGATIVE") eq(RIDE.dialog, nil, "back closes") eq(gold.active, false, "dropdown closed too")
+
+-- The alert at login. Characters: Runner (1), Fresh (2, CraftStore: ready), Done (3), Unknown (4).
+local function save(id, stamina, readyAt)
+    local full = { cur = 60, max = 60 }
+    RidingTrainer_SV.characters["NA Megaserver"][id] = { stats = { carry = full, speed = full, stamina = { cur = stamina, max = 60 } }, readyAt = readyAt }
+end
+local function current(stamina, wait, gold) RIDE.carry, RIDE.speed, RIDE.stamina, RIDE.wait, RIDE.gold = 60, 60, stamina, wait, gold end
+RidingTrainer_SV.order = "carry-speed-stamina"
+local HOUR = 3600
+current(44, 0, 1000) save("2", 0, GetTimeStamp() + HOUR)
+eq(RIDE.Login("1"), "Riding lesson ready for this character / Stamina 44 to 47", "only this one")
+current(44, 0, 100)
+eq(RIDE.Login("1"), "Riding lesson ready for this character / bring 250g (you have 100g)", "short of gold")
+current(44, 0, 1000) save("2", 0, 0)
+eq(RIDE.Login("1"), "Riding lesson ready for this character / Also ready: Fresh", "this one and another")
+current(44, HOUR * 1000, 1000)
+eq(RIDE.Login("1"), "Riding lesson ready on another character / Fresh", "trained today, another is ready")
+current(60, 0, 1000)
+eq(RIDE.Login("3"), "Riding lesson ready on another character / Fresh", "fully trained, another is ready")
+save("1", 44, 0)
+eq(RIDE.Login("3"), "Riding lessons ready on 2 other characters / Runner and Fresh", "two others")
+RidingTrainer_SV.loginAlert = false
+eq(RIDE.Login("3"), nil, "turned off")
+RidingTrainer_SV.loginAlert = nil
+check(RIDE.Login("3"), "on for players updating from 1.0.0")
+save("1", 60, 0) save("2", 0, GetTimeStamp() + HOUR)
+eq(RIDE.Login("3"), nil, "nothing ready")

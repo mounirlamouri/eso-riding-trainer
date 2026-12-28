@@ -147,9 +147,9 @@ function ZO_Dialogs_ShowGamepadDialog(name)
     }
     function dialog:setupFunc()
         for i, row in ipairs(self.info.parametricList) do
-            local data = { dialog = self }
+            local data = { dialog = self, text = row.text }
             for k, v in pairs(row.templateData) do data[k] = v end
-            self.rows[i] = { data = data, control = { dropdown = fakeDropdown() } }
+            self.rows[i] = { data = data, control = { dropdown = fakeDropdown(), checkBox = {} } }
         end
         self:Select(1)
     end
@@ -163,4 +163,46 @@ function ZO_Dialogs_ShowGamepadDialog(name)
     end
     RIDE.dialog = dialog
     dialog.info.setup(dialog)
+end
+-- Checkbox rows of a gamepad dialog.
+function SCREEN_NARRATION_MANAGER:QueueDialog(dialog) assert(dialog, "no dialog to narrate") end
+function ZO_GetDefaultParametricListToggleNarrationText() end
+function ZO_GamepadCheckBoxTemplate_Setup(control, data)
+    control.text, control.checkBox.checked, control.checkBox.toggleFunction = data.text, data.checked(data), data.setChecked
+end
+function ZO_GamepadCheckBoxTemplate_OnClicked(control)
+    local box = control.checkBox
+    box.checked = not box.checked
+    box:toggleFunction(box.checked)
+end
+
+-- Centre screen announcements.
+CSA_CATEGORY_LARGE_TEXT, CENTER_SCREEN_ANNOUNCE_TYPE_DISPLAY_ANNOUNCEMENT = 2, 30
+SOUNDS = { DISPLAY_ANNOUNCEMENT = "Display_Announcement" }
+RIDE.alerts = {}
+CENTER_SCREEN_ANNOUNCE = {
+    CreateMessageParams = function(_, category, sound)
+        assert(category == CSA_CATEGORY_LARGE_TEXT and sound, "category and sound")
+        return { SetText = function(self, large, small) self.large, self.small = large, small end,
+            SetCSAType = function(self, t) self.type = t end, SetLifespanMS = function(self, ms) self.ms = ms end }
+    end,
+    AddMessageWithParams = function(_, params)
+        assert(params.type, "no type")
+        RIDE.alerts[#RIDE.alerts + 1] = (params.large .. " / " .. params.small):gsub("|c%x%x%x%x%x%x", ""):gsub("|r", "")
+    end,
+}
+-- Logs in: the addon loads again, keeping its saved data. Returns the alert shown, or nil.
+function RIDE.Login(id)
+    RIDE.id, RIDE.alerts = id, {}
+    FAKE.timers, FAKE.handlers = {}, {}
+    for line in io.lines("RidingTrainer.txt") do -- run.py runs from the repository's root
+        if line:match("%.lua%s*$") then dofile((line:gsub("%s+$", ""))) end
+    end
+    FAKE.Boot("RidingTrainer")
+    FAKE.Fire(EVENT_PLAYER_ACTIVATED)
+    assert(#RIDE.alerts == 0, "not before the loading screen is gone")
+    FAKE.Drain()
+    FAKE.Fire(EVENT_PLAYER_ACTIVATED) FAKE.Drain() -- another zone
+    assert(#RIDE.alerts <= 1, "once per login")
+    return RIDE.alerts[1]
 end

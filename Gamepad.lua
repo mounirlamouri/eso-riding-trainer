@@ -1,6 +1,6 @@
 -- The same settings in gamepad mode: Options > Riding Trainer. LibAddonMenu draws its panel in the
 -- keyboard menu only, so this adds an entry to the gamepad Options menu, opening a dialog with the
--- dropdowns of Panel.Controls().
+-- dropdowns and checkboxes of Panel.Controls().
 
 local NS = RidingTrainer
 NS.Gamepad = {}
@@ -30,7 +30,9 @@ local function setupDropdown(dropdown, setting, selected, dialog)
     SCREEN_NARRATION_MANAGER:RegisterDialogDropdown(dialog, dropdown)
 end
 
-local function row(setting)
+local rowOf = {} -- by LibAddonMenu control type
+
+function rowOf.dropdown(setting)
     return {
         template = "ZO_GamepadDropdownItem",
         header = setting.name,
@@ -43,10 +45,31 @@ local function row(setting)
     }
 end
 
+function rowOf.checkbox(setting)
+    return {
+        template = "ZO_CheckBoxTemplate_WithoutIndent_Gamepad",
+        text = setting.name,
+        templateData = {
+            setup = function(control, data, ...)
+                control.checkBox.dialog = data.dialog
+                ZO_GamepadCheckBoxTemplate_Setup(control, data, ...)
+            end,
+            checked = function() return setting.getFunc() end,
+            setChecked = function(checkBox, checked)
+                setting.setFunc(checked)
+                SCREEN_NARRATION_MANAGER:QueueDialog(checkBox.dialog)
+            end,
+            callback = function(dialog) ZO_GamepadCheckBoxTemplate_OnClicked(dialog.entryList:GetTargetControl()) end,
+            tooltip = setting.tooltip,
+            narrationText = ZO_GetDefaultParametricListToggleNarrationText,
+        },
+    }
+end
+
 function Gamepad.Init()
     if not GAMEPAD_OPTIONS then return end
     local rows = {}
-    for i, setting in ipairs(NS.Panel.Controls()) do rows[i] = row(setting) end
+    for i, setting in ipairs(NS.Panel.Controls()) do rows[i] = rowOf[setting.type](setting) end
 
     ZO_Dialogs_RegisterCustomDialog(DIALOG, {
         blockDialogReleaseOnPress = true, -- choosing a value keeps the dialog open

@@ -15,4 +15,5 @@ SUITES = [("RidingTrainer", ["Logic.lua"], ["tests/logic_test.lua"])]
 SIMS = [("RidingTrainer", "tests/sim_setup.lua", "tests/sim_riding.lua")]
 
 if __name__ == "__main__":
+    os.chdir(ROOT)  # the simulation loads the addon again for each login
     harness.main(harness.Repo(ROOT), suites=SUITES, sims=SIMS)

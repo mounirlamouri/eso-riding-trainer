@@ -4,7 +4,8 @@ An Elder Scrolls Online (PC) addon that takes care of the daily riding lesson.
 
 - **Trains for you:** talk to a stablemaster and, when a lesson is due, it opens the stable, trains
   the next skill of your order (Carry Capacity, Speed, Stamina by default) and closes the window.
-- **Reminds you:** a banner at the top of the screen stays until the character has trained.
+- **Reminds you:** a banner at the top of the screen stays until the character has trained. When you
+  log in, an alert says whether this character or others have a lesson ready (can be turned off).
 - **Brings the gold:** when you leave the bank, it takes what the character is missing for every
   lesson left, for one lesson, or nothing (a setting).
 - **Knows your other characters:** `/ridetrain` lists those still training, with the lessons and gold
