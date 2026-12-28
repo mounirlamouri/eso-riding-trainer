@@ -36,7 +36,7 @@ Inside sentences they take the grammar of the sentence ("d'or", "золота").
 
 Stablemaster, as written under the character's name in the world. Not in the interface text: taken from the addon
 Collectibles Tracker 3.6.8, which lists it under what looks like the game's own text id (`76200101-0-19`).
-French, Spanish, Russian and Chinese confirmed by the user in the game, 2026-12-28.
+All six translations confirmed by the user in the game, 2026-12-28.
 
 | Term | English | German | French | Spanish | Russian | Japanese | Chinese |
 |---|---|---|---|---|---|---|---|
@@ -59,8 +59,9 @@ French, Spanish, Russian and Chinese confirmed by the user in the game, 2026-12-
 
 The addon says "lesson" everywhere, but the game's English interface never does.
 
-- German: "Reitstunde": the game's training tab is "Reitstunden" (`SI_STABLE_STABLES_TAB`). To compare with a crown lesson.
-- Japanese: "レッスン", from the tooltips about training. We write "騎乗レッスン", like "騎乗スキル". To compare with a crown lesson.
+- German: "Reitstunde": the game's training tab is "Reitstunden" (`SI_STABLE_STABLES_TAB`).
+- Japanese: "レッスン", from the tooltips about training. We write "騎乗レッスン", like "騎乗スキル". A crown lesson
+  says the same (the user's screenshot, 2026-12-28): "クラウンレッスン: 騎乗ウエイト".
 - French: "leçon" (the user, 2026-12-28). We write "leçon d'équitation": the game's training tab is "Entraîneur
   d'équitation" (`SI_STABLE_STABLES_TAB`). The skills stay "compétences de monture".
 - Spanish: "lección" (the user, 2026-12-28). We write "lección de montar", like "habilidad de montar" and the game's
