@@ -1,0 +1,7 @@
+{
+  "id": 5285,
+  "title": "Riding Trainer",
+  "zip": "RidingTrainer-{version}.zip",
+  "description": "docs/esoui-description.txt",
+  "changelog": "docs/esoui-changelog-{version}.txt"
+}
