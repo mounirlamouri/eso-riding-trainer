@@ -9,9 +9,10 @@ GitHub since 2026-12-22, on ESOUI since 2026-12-23), slash command `/ridetrain`.
 ## Commands
 ```bash
 py -3 tests/run.py                   # logic tests + the whole addon on a fake client
-py -3 core/tools/check_api.py        # expected "not found": LibPrice (core/Prices.lua, not shipped here), LibDebugLogger (optional)
+py -3 tests/check_api.py             # every game global exists; the core's check, minus two names expected to be missing
 py -3 core/tools/build.py --install  # into the live AddOns folder (--zip for a release)
 ```
+GitHub Actions runs the tests, the API check and the zip build on every push (`.github/workflows/tests.yml`).
 
 ## Conventions (from the other Trainers)
 Author `mawneer` in manifests; GPL-3.0; `py -3`, not `python3`. The `core` submodule must point to a
