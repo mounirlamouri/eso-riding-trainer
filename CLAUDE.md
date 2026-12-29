@@ -13,18 +13,9 @@ py -3 core/tools/check_api.py        # expected "not found": LibPrice (core/Pric
 py -3 core/tools/build.py --install  # into the live AddOns folder (--zip for a release)
 ```
 
-## Existing ESOUI addons (searched 2026-12-10)
-- Lazy Horse Trainer (Dolgubon, ~36k downloads): trains automatically at the stablemaster.
-- Aenathel's Lazy Riding Skill Trainer, AutoRidingTraining: older automatic trainers.
-- Riding School (Shadowfen, updated 2026-09), MadHoek's Mount Training Overview: training across
-  characters.
-No addon is named "Riding Trainer" or "Mount Trainer". This one needs its own angle beyond
-automatic training.
-
 ## Conventions (from the other Trainers)
-Author `mawneer` in manifests; GPL-3.0; `py -3`, not `python3`; commit messages short, with no
-Co-Authored-By line for Claude (the user, 2026-12-22); push only when the user says so. The `core` submodule must
-point to a commit that is on GitHub.
+Author `mawneer` in manifests; GPL-3.0; `py -3`, not `python3`. The `core` submodule must point to a
+commit that is on GitHub.
 
 ## Behaviour (user, 2026-12-21)
 - Training at the stablemaster is automatic, no button.
@@ -59,46 +50,8 @@ and opens a parametric dialog. No other installed addon does this on PC. Key bin
 never explicitly confirmed; the first thing to try if a player reports a blocked action there (taint).
 The bank transfer runs on the bank scene's SCENE_HIDING: the interaction ends at SCENE_HIDDEN
 (interactscene.lua). If the game itself ends the interaction (combat), nothing can be taken.
-
-## Status
-0.1.0 installed on this PC 2026-12-21. Verified in game that day (log and saved data, Egg-Had-a-Dent):
-gold taken on leaving the bank (2,000g, making 3,000g for 6 lessons), one automatic lesson (Stamina 44 to 47),
-stats and next reset saved, no errors. The user confirmed the banner and the stable window closing.
-2026-12-22: `/ridetrain` listed both characters as expected; second automatic lesson after the daily reset
-(Stamina 47 to 50); 1,000g taken at the bank; no errors. Settings: changing the order updates the banner at once
-(user), the new order was saved, and Fast Learner's first lesson followed it (Speed 0 to 3, two skills waiting).
-Added after that: a chat line when the bank is empty and gold is missing (asked by the user); tested on the
-fake client only.
-2026-12-23: Carry Capacity trained first when it is first in the order. The settings choices were cut off and are
-now shorter (LibAddonMenu fixes a dropdown at a third of the panel); they fit in game.
-2026-12-28: gamepad mode done (user): automatic training and the settings entry work, options changed several
-times; new order saved, no errors in the log. Part of 1.1.0.
-A bank short of gold or empty: counted as tested (user, 2026-12-28). Login alert seen in the log
-the same day: "another character / Egg-Had-a-Dent", then on that character "this character / Stamina 59 to 60".
-Banner options tested (user, same day): no errors in the log.
-Not seen in the log, only on the fake client: the alert with several characters.
-
-## Release
-1.0.0 checked in game and uploaded to ESOUI 2026-12-23 (Character Advancement, id 5285), approved the same day:
-https://www.esoui.com/downloads/info5285-RidingTrainer.html. `docs/esoui-description.txt` is the page text
-(written for 1.1.0: update the live page with that upload, not before), `docs/screenshots/` the
-images (banner, chat, settings), the zip comes from `py -3 core/tools/build.py --zip`. The upload steps are in
-Alchemy Trainer's CLAUDE.md, "Releasing an update on ESOUI".
-LibDebugLogger is not declared in the manifest or the page (the user asked, 2026-12-23): `core/Core.lua` looks it up
+LibDebugLogger is not declared in the manifest or on the ESOUI page, on purpose: `core/Core.lua` looks it up
 at the first chat line, after every addon has loaded, so the log still works when it is installed.
-1.1.0 prepared 2026-12-28, not uploaded: `settings.png` still shows the old skill order list, a new one is asked of the user.
-
-## After 1.0 (the user's ideas, 2026-12-23, nothing decided)
-- Translations: done, all six written and tested in game by the user on 2026-12-28 ("all good"). The
-  sentences around the game's words are mine. `docs/translation-terms.md`: the words that must match the game. The game's
-  strings per language: `C:/src/esoui/esoui/lang/`.
-  French says "leçon" (user, 2026-12-28), as "leçon d'équitation" (mine); Spanish "lección" (user), as "lección
-  de montar" (mine); Russian "урок верховой езды" (a crown lesson's name). Chinese "课程" (same source), as
-  "骑术课程" (mine).
-- GitHub issues 1 (one week of lessons) and 2 (finish date in `/ridetrain`): not now (user, 2026-12-28).
-- Console upload, later (user, 2026-12-28). Gamepad mode on PC is done.
-- GitHub issue 3: crown lesson scrolls (the user's name for them: they are not always bought). `UseItem` is protected.
-- GitHub issue 4: perhaps drop CraftStore. It is optional already, used only for characters not yet played with the addon.
 
 ## Facts found (C:/src/esoui 12.1.7, UESP)
 - `GetRidingStats`, `GetTimeUntilCanBeTrained` and `TrainRiding` act on the logged-in character only.
